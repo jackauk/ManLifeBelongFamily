@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/Game.cs" id="1_game"]
+[ext_resource type="Script" path="res://Script/DayCycle.cs" id="2_day"]
+[ext_resource type="Script" path="res://Script/HouseInterior.cs" id="3_interior"]
+[ext_resource type="Script" path="res://Script/Family.cs" id="4_family"]
+[ext_resource type="Script" path="res://Script/Weather.cs" id="5_weather"]
+[ext_resource type="Script" path="res://Script/PixelView.cs" id="6_pixel"]
+[ext_resource type="Script" path="res://Script/Climb2D.cs" id="7_climb"]
+[ext_resource type="Script" path="res://Script/Hud.cs" id="8_hud"]
+[ext_resource type="Script" path="res://Script/DebugOverlay.cs" id="9_debug"]
+[ext_resource type="Shader" path="res://Shader/Pixel.gdshader" id="10_pixel_shader"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.48, 0.38, 1)
+ambient_light_energy = 0.28
+ambient_light_sky_contribution = 0.0
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="pixel_mat"]
+shader = ExtResource("10_pixel_shader")
+
+[node name="Main" type="Node3D" node_paths=PackedStringArray("Interior", "Family", "Day", "Weather", "Hud", "Indoor", "Outdoor", "World")]
+script = ExtResource("1_game")
+Interior = NodePath("HouseInterior")
+Family = NodePath("Family")
+Day = NodePath("DayCycle")
+Weather = NodePath("Weather")
+Hud = NodePath("UI/Hud")
+Indoor = NodePath("Pixel")
+Outdoor = NodePath("Pixel2D")
+World = NodePath("Pixel2D/View2D/Climb")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="DayCycle" type="Node" parent="." node_paths=PackedStringArray("World")]
+script = ExtResource("2_day")
+World = NodePath("../WorldEnvironment")
+
+[node name="HouseInterior" type="Node3D" parent="."]
+script = ExtResource("3_interior")
+
+[node name="Family" type="Node" parent="."]
+script = ExtResource("4_family")
+
+[node name="Weather" type="Node" parent="."]
+script = ExtResource("5_weather")
+
+[node name="Pixel" type="SubViewportContainer" parent="."]
+visible = false
+material = SubResource("pixel_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+stretch = true
+stretch_shrink = 2
+script = ExtResource("6_pixel")
+
+[node name="View" type="SubViewport" parent="Pixel"]
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 3
+
+[node name="Eye" type="Camera3D" parent="Pixel/View"]
+current = true
+fov = 58.0
+near = 0.05
+far = 100.0
+
+[node name="Pixel2D" type="SubViewportContainer" parent="."]
+material = SubResource("pixel_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+stretch = true
+stretch_shrink = 2
+
+[node name="View2D" type="SubViewport" parent="Pixel2D"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 3
+
+[node name="Climb" type="Node2D" parent="Pixel2D/View2D"]
+script = ExtResource("7_climb")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_hud")
+
+[node name="DebugOverlay" type="CanvasLayer" parent="." node_paths=PackedStringArray("Day")]
+layer = 2
+script = ExtResource("9_debug")
+Day = NodePath("../DayCycle")

@@ -1,0 +1,44 @@
+{
+  "wakeHour": 5.5,
+  "dayStartHour": 6.0,
+  "wifeComesHour": 15.0,
+  "sunsetHour": 18.0,
+  "lostHour": 22.0,
+  "realSecondsPerHour": 20.0,
+  "hurryTimeScale": 12.0,
+  "carryCapacity": 12.0,
+  "viewMetres": 5.5,
+  "yearsPerDay": 0.5,
+  "daysPerSeason": 4,
+  "seasons": [
+    { "name": "spring", "sunrise": 6.0, "sunset": 18.0, "extraWarmth": 0, "weather": { "clear": 0.40, "cloudy": 0.35, "rain": 0.25 } },
+    { "name": "summer", "sunrise": 5.5, "sunset": 19.0, "extraWarmth": -2, "weather": { "clear": 0.55, "cloudy": 0.25, "rain": 0.20 } },
+    { "name": "autumn", "sunrise": 6.0, "sunset": 17.5, "extraWarmth": 2, "weather": { "clear": 0.30, "cloudy": 0.40, "rain": 0.30 } },
+    { "name": "winter", "sunrise": 7.0, "sunset": 17.0, "extraWarmth": 6, "weather": { "clear": 0.35, "cloudy": 0.35, "snow": 0.30 } }
+  ],
+  "startStats": { "food": 40, "warmth": 30, "joy": 50 },
+  "needs": {
+    "adultFood": 10,
+    "childFood": 6,
+    "babyFood": 3,
+    "houseWarmth": 6,
+    "warmthPerPerson": 1,
+    "joyDecay": 4,
+    "wishJoy": 8,
+    "homeOnTimeJoy": 3,
+    "lateJoyPerHour": 6,
+    "lostJoy": 20,
+    "hungryJoy": 12,
+    "coldJoy": 10
+  },
+  "wife": { "name": "Lan", "age": 24 },
+  "children": [
+    { "name": "Mai", "role": "daughter", "expectingDay": 3, "pregnancyDays": 3, "minJoy": 30 },
+    { "name": "Nam", "role": "son", "expectingDay": 10, "pregnancyDays": 3, "minJoy": 30 }
+  ],
+  "wishes": {
+    "wife": [ "firewood", "honey", "flower", "mushroom", "herb" ],
+    "daughter": [ "flower", "berry", "feather", "crystal", "honey" ],
+    "son": [ "feather", "crystal", "berry", "honey", "mushroom" ]
+  }
+}

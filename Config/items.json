@@ -1,0 +1,11 @@
+[
+  {"id": "berry", "name": "Wild berries", "shape": "berry", "color": "#c8243c", "weight": 0.3, "food": 3, "warmth": 0, "joy": 0, "minAlt": 1, "maxAlt": 22, "count": 12, "seasons": ["summer", "autumn"]},
+  {"id": "mushroom", "name": "Mushroom", "shape": "mushroom", "color": "#c9542f", "weight": 0.4, "food": 5, "warmth": 0, "joy": 0, "minAlt": 4, "maxAlt": 28, "count": 8, "seasons": ["spring", "autumn"]},
+  {"id": "firewood", "name": "Firewood", "shape": "log", "color": "#6b4423", "weight": 2.5, "food": 0, "warmth": 8, "joy": 0, "minAlt": 3, "maxAlt": 32, "count": 7, "seasons": []},
+  {"id": "herb", "name": "Mountain herb", "shape": "herb", "color": "#3f9e4d", "weight": 0.2, "food": 1, "warmth": 2, "joy": 2, "minAlt": 14, "maxAlt": 40, "count": 6, "seasons": ["spring", "summer", "autumn"]},
+  {"id": "flower", "name": "Wildflower", "shape": "flower", "color": "#e85d9a", "weight": 0.1, "food": 0, "warmth": 0, "joy": 6, "minAlt": 10, "maxAlt": 44, "count": 6, "seasons": ["spring", "summer"]},
+  {"id": "honey", "name": "Wild honey", "shape": "hive", "color": "#e8a317", "weight": 1.2, "food": 8, "warmth": 0, "joy": 4, "minAlt": 16, "maxAlt": 34, "count": 5, "seasons": ["summer", "autumn"]},
+  {"id": "pinenut", "name": "Pine nuts", "shape": "cone", "color": "#8a5a2b", "weight": 0.3, "food": 4, "warmth": 0, "joy": 0, "minAlt": 6, "maxAlt": 38, "count": 9, "seasons": ["autumn", "winter"]},
+  {"id": "feather", "name": "Eagle feather", "shape": "feather", "color": "#f4f1ea", "weight": 0.05, "food": 0, "warmth": 0, "joy": 10, "minAlt": 40, "maxAlt": 90, "count": 4, "seasons": []},
+  {"id": "crystal", "name": "Snow crystal", "shape": "crystal", "color": "#8fd3ff", "weight": 1.0, "food": 0, "warmth": 0, "joy": 15, "minAlt": 48, "maxAlt": 90, "count": 3, "seasons": []}
+]

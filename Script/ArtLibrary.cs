@@ -534,6 +534,28 @@ public static class ArtLibrary
         return Outlined(img);
     }, $"rock_{variant}");
 
+    // ---------- Deep woods ----------
+
+    // Bare tree trunks for the woods, Art/trunk_<level>_<shape>.png: level 0 the darkest, passing
+    // in front of him, up to level 3, the palest, far back in the fog (the lightness is painted in).
+    // Only the near two levels get the dark outline, so the far ones melt into the mist. There is no
+    // drawn placeholder: a level with no pictures simply has no trunks.
+    public const int TrunkLevels = 4, TrunkShapes = 5;
+    static readonly float[] TrunkMetres = { 11f, 10f, 9f, 8f };
+
+    public static List<Texture2D> Trunks(int level)
+    {
+        var found = new List<Texture2D>();
+        for (int shape = 0; shape < TrunkShapes; shape++)
+        {
+            string name = $"trunk_{level}_{shape}";
+            if (HasArt(name))
+                found.Add(GetSized(name, Mathf.RoundToInt(TrunkMetres[level] * 16f), level <= 1,
+                    () => Image.CreateEmpty(1, 1, false, Image.Format.Rgba8)));
+        }
+        return found;
+    }
+
     // A white puff of cloud; tinted by the sky when drawn.
     public static Texture2D Cloud(int variant) => GetSized($"cloud_{variant}", 0, false, () =>
     {

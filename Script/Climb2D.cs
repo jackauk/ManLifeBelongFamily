@@ -469,14 +469,48 @@ public partial class Climb2D : Node2D
                     frontTrees.Add(sprite);
             }
         }
+        // In the woods, bare trunks (Art/trunk_*.png, if there are any) in rows by lightness, under
+        // everything else in their layer: the palest far back in the fog, darker nearer, and now and
+        // then a near-black one in front of him. Closer together the deeper the woods; none in the open.
+        // They have their own random numbers, so the rest of the layout is the same with or without them.
+        var trunkRng = new RandomNumberGenerator { Seed = 44 };
+        void Trunks(Node2D layer, int level, System.Func<float, float> baseHeight, float gapMin, float gapMax, System.Func<float, bool> skip)
+        {
+            var shapes = ArtLibrary.Trunks(level);
+            if (shapes.Count == 0)
+                return;
+            for (float s = MinS + trunkRng.RandfRange(0f, gapMax); s < MaxS; s += trunkRng.RandfRange(gapMin, gapMax) / (0.3f + Forest(s)))
+            {
+                if (trunkRng.Randf() > Forest(s) * 1.4f || skip(s))
+                    continue;
+                var tex = shapes[trunkRng.RandiRange(0, shapes.Count - 1)];
+                var sprite = new Sprite2D
+                {
+                    Texture = tex, Centered = false, Position = ToWorld(s, baseHeight(s)), FlipH = trunkRng.Randf() < 0.5f,
+                    Offset = new Vector2(-tex.GetWidth() / 2, -tex.GetHeight() + 2),
+                };
+                layer.AddChild(sprite);
+                if (layer == frontLayer)
+                    frontTrees.Add(sprite);
+            }
+        }
+        Trunks(deepLayer, 3, s => BankHeight(s) - 0.4f, 0.7f, 1.6f, Never);
+        Trunks(deepLayer, 2, s => BankHeight(s) - 0.3f, 1f, 2.4f, Never);
+        Trunks(backLayer, 1, BankHeight, 1.6f, 3.6f, Never);
+        Trunks(frontLayer, 0, s => LedgeHeight(s) - 0.3f, 5f, 11f, s => Foot(s) || NearHole(s, 1.8f));
+        // Where there are trunks, they take over from the pines and round trees deep in the woods
+        // (the bushes stay as undergrowth).
+        bool trunkWoods = ArtLibrary.Trunks(1).Count + ArtLibrary.Trunks(2).Count + ArtLibrary.Trunks(3).Count > 0;
+        bool Deep(float s) => trunkWoods && Forest(s) > 0.5f;
+
         // Farther back, rooted just behind the bank's edge: a row of grey trees in the mist.
-        Line(deepLayer, s => BankHeight(s) - 0.4f, 1.5f, 3.5f, "pine", 1, 2, TreeLine, Never, () => far, woods: 1f);
-        Line(deepLayer, s => BankHeight(s) - 0.4f, 2.5f, 5f, "round", 0, 1, TreeLine, Never, () => far);
+        Line(deepLayer, s => BankHeight(s) - 0.4f, 1.5f, 3.5f, "pine", 1, 2, TreeLine, Deep, () => far, woods: 1f);
+        Line(deepLayer, s => BankHeight(s) - 0.4f, 2.5f, 5f, "round", 0, 1, TreeLine, Deep, () => far);
         // Behind the path, on the bank: tall pines, low round trees, thick bushes, rocks (more of
         // them above the tree line). Bushes and rocks keep off the side trails round the holes.
         bool Trail(float s) => NearHole(s, DetourReach + 0.5f);
-        Line(backLayer, BankHeight, 1.8f, 4.5f, "pine", 1, 2, TreeLine, Never, Sometimes(haze, 0.4f), woods: 1.5f);
-        Line(backLayer, BankHeight, 3f, 7f, "round", 0, 1, TreeLine, Never, Sometimes(haze, 0.4f), woods: 1f);
+        Line(backLayer, BankHeight, 1.8f, 4.5f, "pine", 1, 2, TreeLine, Deep, Sometimes(haze, 0.4f), woods: 1.5f);
+        Line(backLayer, BankHeight, 3f, 7f, "round", 0, 1, TreeLine, Deep, Sometimes(haze, 0.4f), woods: 1f);
         Line(backLayer, s => BankHeight(s) - 0.5f, 0.9f, 2.4f, "bush", 0, 1, ShrubLine, Trail, Sometimes(haze, 0.3f), woods: 0.5f, thin: 0.3f);
         Line(backLayer, s => BankHeight(s) - 0.2f, 4f, 10f, "rock", 0, 1, 90f, Trail, thin: 0.05f);
         Line(backLayer, s => BankHeight(s) - 0.2f, 1.5f, 4f, "rock", 0, 1, 90f, Trail, thin: 0f, minAlt: TreeLine);
@@ -490,8 +524,8 @@ public partial class Climb2D : Node2D
         Line(frontLayer, s => LedgeHeight(s) - 0.7f, 1.3f, 3f, "bush", 1, 1, ShrubLine, Clear, Sometimes(shade, 0.6f), thin: 0.3f);
         Line(frontLayer, s => LedgeHeight(s) - 0.1f, 1.4f, 3.2f, "rock", 0, 1, 90f, Clear, Sometimes(shade, 0.3f), thin: 0f, minAlt: ShrubLine - 6f);
         Line(frontLayer, s => LedgeHeight(s) - 0.15f, 5f, 12f, "rock", 0, 1, ShrubLine, Clear, Sometimes(shade, 0.3f), thin: 0f);
-        Line(frontLayer, LedgeHeight, 4.5f, 10f, "round", 0, 1, TreeLine, Clear, Sometimes(shade, 0.4f));
-        Line(frontLayer, LedgeHeight, 8f, 16f, "pine", 1, 2, TreeLine, Clear, Sometimes(shade, 0.5f));
+        Line(frontLayer, LedgeHeight, 4.5f, 10f, "round", 0, 1, TreeLine, s => Clear(s) || Deep(s), Sometimes(shade, 0.4f));
+        Line(frontLayer, LedgeHeight, 8f, 16f, "pine", 1, 2, TreeLine, s => Clear(s) || Deep(s), Sometimes(shade, 0.5f));
         SetSeason("spring");
     }
 

@@ -1,0 +1,5044 @@
+{
+ "last_node_id": 86,
+ "last_link_id": 162,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    -700,
+    0
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "z_image_turbo_bf16.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    -700,
+    130
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2,
+      3,
+      11,
+      19,
+      27,
+      35,
+      43,
+      51,
+      59,
+      67,
+      75,
+      83,
+      91,
+      99,
+      107,
+      115,
+      123,
+      131,
+      139,
+      147,
+      155
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "qwen_3_4b.safetensors",
+    "lumina2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    -700,
+    290
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      9,
+      17,
+      25,
+      33,
+      41,
+      49,
+      57,
+      65,
+      73,
+      81,
+      89,
+      97,
+      105,
+      113,
+      121,
+      129,
+      137,
+      145,
+      153,
+      161
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    -700,
+    400
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      4,
+      12,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60,
+      68,
+      76,
+      84,
+      92,
+      100,
+      108,
+      116,
+      124,
+      132,
+      140,
+      148,
+      156
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    3,
+    "flow"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    -700,
+    540
+   ],
+   "size": [
+    380,
+    170
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6,
+      14,
+      22,
+      30,
+      38,
+      46,
+      54,
+      62,
+      70,
+      78,
+      86,
+      94,
+      102,
+      110,
+      118,
+      126,
+      134,
+      142,
+      150,
+      158
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "leaves, tree crown, canopy, foliage, ground, grass, fog background, cast shadow, other trees, text, letters, watermark, frame, border, cartoon, cute, bright saturated green, smooth gradients, blurry, photograph, 3D render, low resolution, jpeg artifacts"
+   ],
+   "title": "Negative (ignored at cfg 1: each prompt says what to leave out)"
+  },
+  {
+   "id": 6,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    -700,
+    760
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87,
+      95,
+      103,
+      111,
+      119,
+      127,
+      135,
+      143,
+      151,
+      159
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    512,
+    1536,
+    1
+   ],
+   "title": "Size 512x1536 (all trunks)"
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a huge, thick old trunk, a little wider at the base, with short broken branch stubs sticking out sideways like thorns all the way up, and thick gnarled roots spreading out left and right at its foot. This trunk is the nearest to the camera, so it is the darkest of all: almost black brown #1b1712 and black green #141a15 bark, a thin dark moss green edge light #2f4a37 down its left side, rough bark texture with clear detail and strong contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_0_0 - level 0, shape 0"
+  },
+  {
+   "id": 8,
+   "type": "KSampler",
+   "pos": [
+    420,
+    0
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 4
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    42,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_0_0 - sampler"
+  },
+  {
+   "id": 9,
+   "type": "VAEDecode",
+   "pos": [
+    420,
+    290
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 8
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 10,
+   "type": "SaveImage",
+   "pos": [
+    720,
+    0
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 10
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_0_0"
+   ],
+   "title": "trunk_0_0"
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    560
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing in the middle of the picture: a tall, fairly slim trunk leaning very slightly to one side, with two long thin dead branches pointing upward at a steep angle and many small sharp thorn-like stubs along it, and a few short roots at its foot. This trunk is the nearest to the camera, so it is the darkest of all: almost black brown #1b1712 and black green #141a15 bark, a thin dark moss green edge light #2f4a37 down its left side, rough bark texture with clear detail and strong contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_0_1 - level 0, shape 1"
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    420,
+    560
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 14
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    43,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_0_1 - sampler"
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    420,
+    850
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    720,
+    560
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_0_1"
+   ],
+   "title": "trunk_0_1"
+  },
+  {
+   "id": 15,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    1120
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a gnarled, twisted old trunk with a dark knot hole halfway up, deep vertical cracks in the bark, one thick broken-off branch stump, short thorn-like stubs, and wide buttress roots at its foot. This trunk is the nearest to the camera, so it is the darkest of all: almost black brown #1b1712 and black green #141a15 bark, a thin dark moss green edge light #2f4a37 down its left side, rough bark texture with clear detail and strong contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_0_2 - level 0, shape 2"
+  },
+  {
+   "id": 16,
+   "type": "KSampler",
+   "pos": [
+    420,
+    1120
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 20
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 21
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 22
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    44,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_0_2 - sampler"
+  },
+  {
+   "id": 17,
+   "type": "VAEDecode",
+   "pos": [
+    420,
+    1410
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 18,
+   "type": "SaveImage",
+   "pos": [
+    720,
+    1120
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 26
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_0_2"
+   ],
+   "title": "trunk_0_2"
+  },
+  {
+   "id": 19,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    1680
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. Two bare tree trunks seen exactly from the side, growing from one shared root base in the middle of the picture and parting a little above the ground into two straight trunks side by side, both with short sharp broken branch stubs sticking out sideways. This trunk is the nearest to the camera, so it is the darkest of all: almost black brown #1b1712 and black green #141a15 bark, a thin dark moss green edge light #2f4a37 down its left side, rough bark texture with clear detail and strong contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_0_3 - level 0, shape 3"
+  },
+  {
+   "id": 20,
+   "type": "KSampler",
+   "pos": [
+    420,
+    1680
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 28
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 29
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 30
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    45,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_0_3 - sampler"
+  },
+  {
+   "id": 21,
+   "type": "VAEDecode",
+   "pos": [
+    420,
+    1970
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 32
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 22,
+   "type": "SaveImage",
+   "pos": [
+    720,
+    1680
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 34
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_0_3"
+   ],
+   "title": "trunk_0_3"
+  },
+  {
+   "id": 23,
+   "type": "CLIPTextEncode",
+   "pos": [
+    0,
+    2240
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a slim young trunk, straight and thin, with small twig stubs, a few hanging strands of moss and a small tuft of roots at its foot. This trunk is the nearest to the camera, so it is the darkest of all: almost black brown #1b1712 and black green #141a15 bark, a thin dark moss green edge light #2f4a37 down its left side, rough bark texture with clear detail and strong contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_0_4 - level 0, shape 4"
+  },
+  {
+   "id": 24,
+   "type": "KSampler",
+   "pos": [
+    420,
+    2240
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 36
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 37
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 38
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    46,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_0_4 - sampler"
+  },
+  {
+   "id": 25,
+   "type": "VAEDecode",
+   "pos": [
+    420,
+    2530
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 40
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      42
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 26,
+   "type": "SaveImage",
+   "pos": [
+    720,
+    2240
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 42
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_0_4"
+   ],
+   "title": "trunk_0_4"
+  },
+  {
+   "id": 27,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1300,
+    0
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      45
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a huge, thick old trunk, a little wider at the base, with short broken branch stubs sticking out sideways like thorns all the way up, and thick gnarled roots spreading out left and right at its foot. This trunk stands just behind the path, still dark: dark green-brown #26332b bark with deep shadow #1c2620 and a soft dull green edge light #3d5a46 down its left side, some bark detail, medium contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_1_0 - level 1, shape 0"
+  },
+  {
+   "id": 28,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    0
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 44
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 45
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 46
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    52,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_1_0 - sampler"
+  },
+  {
+   "id": 29,
+   "type": "VAEDecode",
+   "pos": [
+    1720,
+    290
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 48
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    0
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 50
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_1_0"
+   ],
+   "title": "trunk_1_0"
+  },
+  {
+   "id": 31,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1300,
+    560
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing in the middle of the picture: a tall, fairly slim trunk leaning very slightly to one side, with two long thin dead branches pointing upward at a steep angle and many small sharp thorn-like stubs along it, and a few short roots at its foot. This trunk stands just behind the path, still dark: dark green-brown #26332b bark with deep shadow #1c2620 and a soft dull green edge light #3d5a46 down its left side, some bark detail, medium contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_1_1 - level 1, shape 1"
+  },
+  {
+   "id": 32,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    560
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 52
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 53
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 54
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      56
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    53,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_1_1 - sampler"
+  },
+  {
+   "id": 33,
+   "type": "VAEDecode",
+   "pos": [
+    1720,
+    850
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 56
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 57
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      58
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 34,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    560
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 58
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_1_1"
+   ],
+   "title": "trunk_1_1"
+  },
+  {
+   "id": 35,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1300,
+    1120
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a gnarled, twisted old trunk with a dark knot hole halfway up, deep vertical cracks in the bark, one thick broken-off branch stump, short thorn-like stubs, and wide buttress roots at its foot. This trunk stands just behind the path, still dark: dark green-brown #26332b bark with deep shadow #1c2620 and a soft dull green edge light #3d5a46 down its left side, some bark detail, medium contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_1_2 - level 1, shape 2"
+  },
+  {
+   "id": 36,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    1120
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 60
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 61
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 62
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    54,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_1_2 - sampler"
+  },
+  {
+   "id": 37,
+   "type": "VAEDecode",
+   "pos": [
+    1720,
+    1410
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 64
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 38,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    1120
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 66
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_1_2"
+   ],
+   "title": "trunk_1_2"
+  },
+  {
+   "id": 39,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1300,
+    1680
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      69
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. Two bare tree trunks seen exactly from the side, growing from one shared root base in the middle of the picture and parting a little above the ground into two straight trunks side by side, both with short sharp broken branch stubs sticking out sideways. This trunk stands just behind the path, still dark: dark green-brown #26332b bark with deep shadow #1c2620 and a soft dull green edge light #3d5a46 down its left side, some bark detail, medium contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_1_3 - level 1, shape 3"
+  },
+  {
+   "id": 40,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    1680
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 68
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 69
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 70
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 71
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      72
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    55,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_1_3 - sampler"
+  },
+  {
+   "id": 41,
+   "type": "VAEDecode",
+   "pos": [
+    1720,
+    1970
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 72
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 73
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      74
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 42,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    1680
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 74
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_1_3"
+   ],
+   "title": "trunk_1_3"
+  },
+  {
+   "id": 43,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1300,
+    2240
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 75
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      77
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a slim young trunk, straight and thin, with small twig stubs, a few hanging strands of moss and a small tuft of roots at its foot. This trunk stands just behind the path, still dark: dark green-brown #26332b bark with deep shadow #1c2620 and a soft dull green edge light #3d5a46 down its left side, some bark detail, medium contrast. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_1_4 - level 1, shape 4"
+  },
+  {
+   "id": 44,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    2240
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 76
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 77
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 78
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 79
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      80
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    56,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_1_4 - sampler"
+  },
+  {
+   "id": 45,
+   "type": "VAEDecode",
+   "pos": [
+    1720,
+    2530
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 80
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 81
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      82
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 46,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    2240
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 82
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_1_4"
+   ],
+   "title": "trunk_1_4"
+  },
+  {
+   "id": 47,
+   "type": "CLIPTextEncode",
+   "pos": [
+    2600,
+    0
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 83
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      85
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a huge, thick old trunk, a little wider at the base, with short broken branch stubs sticking out sideways like thorns all the way up, and thick gnarled roots spreading out left and right at its foot. This trunk stands farther back in the woods, half lost in green fog: flat muted jade green #4e7a60 with a slightly darker side #3f6b50, very little detail, low contrast, as if seen through mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_2_0 - level 2, shape 0"
+  },
+  {
+   "id": 48,
+   "type": "KSampler",
+   "pos": [
+    3020,
+    0
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 84
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 85
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 86
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 87
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      88
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    62,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_2_0 - sampler"
+  },
+  {
+   "id": 49,
+   "type": "VAEDecode",
+   "pos": [
+    3020,
+    290
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 88
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 89
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      90
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 50,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    0
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 90
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_2_0"
+   ],
+   "title": "trunk_2_0"
+  },
+  {
+   "id": 51,
+   "type": "CLIPTextEncode",
+   "pos": [
+    2600,
+    560
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 91
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      93
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing in the middle of the picture: a tall, fairly slim trunk leaning very slightly to one side, with two long thin dead branches pointing upward at a steep angle and many small sharp thorn-like stubs along it, and a few short roots at its foot. This trunk stands farther back in the woods, half lost in green fog: flat muted jade green #4e7a60 with a slightly darker side #3f6b50, very little detail, low contrast, as if seen through mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_2_1 - level 2, shape 1"
+  },
+  {
+   "id": 52,
+   "type": "KSampler",
+   "pos": [
+    3020,
+    560
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 92
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 93
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 94
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 95
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      96
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    63,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_2_1 - sampler"
+  },
+  {
+   "id": 53,
+   "type": "VAEDecode",
+   "pos": [
+    3020,
+    850
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 96
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 97
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      98
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 54,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    560
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 98
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_2_1"
+   ],
+   "title": "trunk_2_1"
+  },
+  {
+   "id": 55,
+   "type": "CLIPTextEncode",
+   "pos": [
+    2600,
+    1120
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 99
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      101
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a gnarled, twisted old trunk with a dark knot hole halfway up, deep vertical cracks in the bark, one thick broken-off branch stump, short thorn-like stubs, and wide buttress roots at its foot. This trunk stands farther back in the woods, half lost in green fog: flat muted jade green #4e7a60 with a slightly darker side #3f6b50, very little detail, low contrast, as if seen through mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_2_2 - level 2, shape 2"
+  },
+  {
+   "id": 56,
+   "type": "KSampler",
+   "pos": [
+    3020,
+    1120
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 100
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 101
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 102
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 103
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      104
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    64,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_2_2 - sampler"
+  },
+  {
+   "id": 57,
+   "type": "VAEDecode",
+   "pos": [
+    3020,
+    1410
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 104
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 105
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      106
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 58,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    1120
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 106
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_2_2"
+   ],
+   "title": "trunk_2_2"
+  },
+  {
+   "id": 59,
+   "type": "CLIPTextEncode",
+   "pos": [
+    2600,
+    1680
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 107
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      109
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. Two bare tree trunks seen exactly from the side, growing from one shared root base in the middle of the picture and parting a little above the ground into two straight trunks side by side, both with short sharp broken branch stubs sticking out sideways. This trunk stands farther back in the woods, half lost in green fog: flat muted jade green #4e7a60 with a slightly darker side #3f6b50, very little detail, low contrast, as if seen through mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_2_3 - level 2, shape 3"
+  },
+  {
+   "id": 60,
+   "type": "KSampler",
+   "pos": [
+    3020,
+    1680
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 108
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 109
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 110
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 111
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      112
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    65,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_2_3 - sampler"
+  },
+  {
+   "id": 61,
+   "type": "VAEDecode",
+   "pos": [
+    3020,
+    1970
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 112
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 113
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      114
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 62,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    1680
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 114
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_2_3"
+   ],
+   "title": "trunk_2_3"
+  },
+  {
+   "id": 63,
+   "type": "CLIPTextEncode",
+   "pos": [
+    2600,
+    2240
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 115
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      117
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a slim young trunk, straight and thin, with small twig stubs, a few hanging strands of moss and a small tuft of roots at its foot. This trunk stands farther back in the woods, half lost in green fog: flat muted jade green #4e7a60 with a slightly darker side #3f6b50, very little detail, low contrast, as if seen through mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_2_4 - level 2, shape 4"
+  },
+  {
+   "id": 64,
+   "type": "KSampler",
+   "pos": [
+    3020,
+    2240
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 63,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 116
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 117
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 118
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 119
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      120
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    66,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_2_4 - sampler"
+  },
+  {
+   "id": 65,
+   "type": "VAEDecode",
+   "pos": [
+    3020,
+    2530
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 64,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 120
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 121
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      122
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 66,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    2240
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 65,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 122
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_2_4"
+   ],
+   "title": "trunk_2_4"
+  },
+  {
+   "id": 67,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3900,
+    0
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 66,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 123
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      125
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a huge, thick old trunk, a little wider at the base, with short broken branch stubs sticking out sideways like thorns all the way up, and thick gnarled roots spreading out left and right at its foot. This trunk stands far away, deep in the fog: one flat pale foggy sage green #8fb39a with a barely darker side #7fa58c, no detail at all, almost a plain silhouette, very low contrast, as if seen through thick mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_3_0 - level 3, shape 0"
+  },
+  {
+   "id": 68,
+   "type": "KSampler",
+   "pos": [
+    4320,
+    0
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 67,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 124
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 125
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 126
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 127
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      128
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    72,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_3_0 - sampler"
+  },
+  {
+   "id": 69,
+   "type": "VAEDecode",
+   "pos": [
+    4320,
+    290
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 68,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 128
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 129
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      130
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 70,
+   "type": "SaveImage",
+   "pos": [
+    4620,
+    0
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 69,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 130
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_3_0"
+   ],
+   "title": "trunk_3_0"
+  },
+  {
+   "id": 71,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3900,
+    560
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 70,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 131
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      133
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing in the middle of the picture: a tall, fairly slim trunk leaning very slightly to one side, with two long thin dead branches pointing upward at a steep angle and many small sharp thorn-like stubs along it, and a few short roots at its foot. This trunk stands far away, deep in the fog: one flat pale foggy sage green #8fb39a with a barely darker side #7fa58c, no detail at all, almost a plain silhouette, very low contrast, as if seen through thick mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_3_1 - level 3, shape 1"
+  },
+  {
+   "id": 72,
+   "type": "KSampler",
+   "pos": [
+    4320,
+    560
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 71,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 132
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 133
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 134
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 135
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      136
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    73,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_3_1 - sampler"
+  },
+  {
+   "id": 73,
+   "type": "VAEDecode",
+   "pos": [
+    4320,
+    850
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 72,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 136
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 137
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      138
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 74,
+   "type": "SaveImage",
+   "pos": [
+    4620,
+    560
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 73,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 138
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_3_1"
+   ],
+   "title": "trunk_3_1"
+  },
+  {
+   "id": 75,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3900,
+    1120
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 74,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 139
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      141
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a gnarled, twisted old trunk with a dark knot hole halfway up, deep vertical cracks in the bark, one thick broken-off branch stump, short thorn-like stubs, and wide buttress roots at its foot. This trunk stands far away, deep in the fog: one flat pale foggy sage green #8fb39a with a barely darker side #7fa58c, no detail at all, almost a plain silhouette, very low contrast, as if seen through thick mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_3_2 - level 3, shape 2"
+  },
+  {
+   "id": 76,
+   "type": "KSampler",
+   "pos": [
+    4320,
+    1120
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 75,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 140
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 141
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 142
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 143
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      144
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    74,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_3_2 - sampler"
+  },
+  {
+   "id": 77,
+   "type": "VAEDecode",
+   "pos": [
+    4320,
+    1410
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 76,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 144
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 145
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      146
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 78,
+   "type": "SaveImage",
+   "pos": [
+    4620,
+    1120
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 77,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 146
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_3_2"
+   ],
+   "title": "trunk_3_2"
+  },
+  {
+   "id": 79,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3900,
+    1680
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 78,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 147
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      149
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. Two bare tree trunks seen exactly from the side, growing from one shared root base in the middle of the picture and parting a little above the ground into two straight trunks side by side, both with short sharp broken branch stubs sticking out sideways. This trunk stands far away, deep in the fog: one flat pale foggy sage green #8fb39a with a barely darker side #7fa58c, no detail at all, almost a plain silhouette, very low contrast, as if seen through thick mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_3_3 - level 3, shape 3"
+  },
+  {
+   "id": 80,
+   "type": "KSampler",
+   "pos": [
+    4320,
+    1680
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 79,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 148
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 149
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 150
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 151
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      152
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    75,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_3_3 - sampler"
+  },
+  {
+   "id": 81,
+   "type": "VAEDecode",
+   "pos": [
+    4320,
+    1970
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 80,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 152
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 153
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      154
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 82,
+   "type": "SaveImage",
+   "pos": [
+    4620,
+    1680
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 81,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 154
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_3_3"
+   ],
+   "title": "trunk_3_3"
+  },
+  {
+   "id": 83,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3900,
+    2240
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 82,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 155
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      157
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "Dark, moody pixel art sprite for a 2D side-scrolling game that takes place deep in an old, gloomy, misty forest, in the atmospheric style of dark fantasy indie games. Muted, desaturated, cold colours; clean hard square pixels; no anti-aliasing; a crisp readable silhouette. Not cartoon, not cute, not bright, no saturated green, no rounded toy shapes. One single bare tree trunk seen exactly from the side, standing straight up in the middle of the picture: a slim young trunk, straight and thin, with small twig stubs, a few hanging strands of moss and a small tuft of roots at its foot. This trunk stands far away, deep in the fog: one flat pale foggy sage green #8fb39a with a barely darker side #7fa58c, no detail at all, almost a plain silhouette, very low contrast, as if seen through thick mist. Only the trunk: no leaves, no crown, no canopy, no foliage. At the very top the trunk simply runs out of the top edge of the picture, and its roots stand on the bottom edge. Isolated on a flat pure magenta #FF00FF background, one single solid colour: no ground, no grass, no fog around it, no cast shadow, no other trees, no text, no frame, no border."
+   ],
+   "title": "trunk_3_4 - level 3, shape 4"
+  },
+  {
+   "id": 84,
+   "type": "KSampler",
+   "pos": [
+    4320,
+    2240
+   ],
+   "size": [
+    280,
+    262
+   ],
+   "flags": {},
+   "order": 83,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 156
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 157
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 158
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 159
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      160
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    76,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "trunk_3_4 - sampler"
+  },
+  {
+   "id": 85,
+   "type": "VAEDecode",
+   "pos": [
+    4320,
+    2530
+   ],
+   "size": [
+    200,
+    46
+   ],
+   "flags": {},
+   "order": 84,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 160
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 161
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      162
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 86,
+   "type": "SaveImage",
+   "pos": [
+    4620,
+    2240
+   ],
+   "size": [
+    190,
+    540
+   ],
+   "flags": {},
+   "order": 85,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 162
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ManLife/trunks/trunk_3_4"
+   ],
+   "title": "trunk_3_4"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   2,
+   0,
+   7,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   4,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   5,
+   7,
+   0,
+   8,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   5,
+   0,
+   8,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   6,
+   0,
+   8,
+   3,
+   "LATENT"
+  ],
+  [
+   8,
+   8,
+   0,
+   9,
+   0,
+   "LATENT"
+  ],
+  [
+   9,
+   3,
+   0,
+   9,
+   1,
+   "VAE"
+  ],
+  [
+   10,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   2,
+   0,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   12,
+   4,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   11,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   5,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   6,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   16,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   3,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   18,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   2,
+   0,
+   15,
+   0,
+   "CLIP"
+  ],
+  [
+   20,
+   4,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   21,
+   15,
+   0,
+   16,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   22,
+   5,
+   0,
+   16,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   23,
+   6,
+   0,
+   16,
+   3,
+   "LATENT"
+  ],
+  [
+   24,
+   16,
+   0,
+   17,
+   0,
+   "LATENT"
+  ],
+  [
+   25,
+   3,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ],
+  [
+   27,
+   2,
+   0,
+   19,
+   0,
+   "CLIP"
+  ],
+  [
+   28,
+   4,
+   0,
+   20,
+   0,
+   "MODEL"
+  ],
+  [
+   29,
+   19,
+   0,
+   20,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   30,
+   5,
+   0,
+   20,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   31,
+   6,
+   0,
+   20,
+   3,
+   "LATENT"
+  ],
+  [
+   32,
+   20,
+   0,
+   21,
+   0,
+   "LATENT"
+  ],
+  [
+   33,
+   3,
+   0,
+   21,
+   1,
+   "VAE"
+  ],
+  [
+   34,
+   21,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ],
+  [
+   35,
+   2,
+   0,
+   23,
+   0,
+   "CLIP"
+  ],
+  [
+   36,
+   4,
+   0,
+   24,
+   0,
+   "MODEL"
+  ],
+  [
+   37,
+   23,
+   0,
+   24,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   38,
+   5,
+   0,
+   24,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   39,
+   6,
+   0,
+   24,
+   3,
+   "LATENT"
+  ],
+  [
+   40,
+   24,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   41,
+   3,
+   0,
+   25,
+   1,
+   "VAE"
+  ],
+  [
+   42,
+   25,
+   0,
+   26,
+   0,
+   "IMAGE"
+  ],
+  [
+   43,
+   2,
+   0,
+   27,
+   0,
+   "CLIP"
+  ],
+  [
+   44,
+   4,
+   0,
+   28,
+   0,
+   "MODEL"
+  ],
+  [
+   45,
+   27,
+   0,
+   28,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   46,
+   5,
+   0,
+   28,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   47,
+   6,
+   0,
+   28,
+   3,
+   "LATENT"
+  ],
+  [
+   48,
+   28,
+   0,
+   29,
+   0,
+   "LATENT"
+  ],
+  [
+   49,
+   3,
+   0,
+   29,
+   1,
+   "VAE"
+  ],
+  [
+   50,
+   29,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   2,
+   0,
+   31,
+   0,
+   "CLIP"
+  ],
+  [
+   52,
+   4,
+   0,
+   32,
+   0,
+   "MODEL"
+  ],
+  [
+   53,
+   31,
+   0,
+   32,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   54,
+   5,
+   0,
+   32,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   55,
+   6,
+   0,
+   32,
+   3,
+   "LATENT"
+  ],
+  [
+   56,
+   32,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   57,
+   3,
+   0,
+   33,
+   1,
+   "VAE"
+  ],
+  [
+   58,
+   33,
+   0,
+   34,
+   0,
+   "IMAGE"
+  ],
+  [
+   59,
+   2,
+   0,
+   35,
+   0,
+   "CLIP"
+  ],
+  [
+   60,
+   4,
+   0,
+   36,
+   0,
+   "MODEL"
+  ],
+  [
+   61,
+   35,
+   0,
+   36,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   5,
+   0,
+   36,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   6,
+   0,
+   36,
+   3,
+   "LATENT"
+  ],
+  [
+   64,
+   36,
+   0,
+   37,
+   0,
+   "LATENT"
+  ],
+  [
+   65,
+   3,
+   0,
+   37,
+   1,
+   "VAE"
+  ],
+  [
+   66,
+   37,
+   0,
+   38,
+   0,
+   "IMAGE"
+  ],
+  [
+   67,
+   2,
+   0,
+   39,
+   0,
+   "CLIP"
+  ],
+  [
+   68,
+   4,
+   0,
+   40,
+   0,
+   "MODEL"
+  ],
+  [
+   69,
+   39,
+   0,
+   40,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   70,
+   5,
+   0,
+   40,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   71,
+   6,
+   0,
+   40,
+   3,
+   "LATENT"
+  ],
+  [
+   72,
+   40,
+   0,
+   41,
+   0,
+   "LATENT"
+  ],
+  [
+   73,
+   3,
+   0,
+   41,
+   1,
+   "VAE"
+  ],
+  [
+   74,
+   41,
+   0,
+   42,
+   0,
+   "IMAGE"
+  ],
+  [
+   75,
+   2,
+   0,
+   43,
+   0,
+   "CLIP"
+  ],
+  [
+   76,
+   4,
+   0,
+   44,
+   0,
+   "MODEL"
+  ],
+  [
+   77,
+   43,
+   0,
+   44,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   5,
+   0,
+   44,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   79,
+   6,
+   0,
+   44,
+   3,
+   "LATENT"
+  ],
+  [
+   80,
+   44,
+   0,
+   45,
+   0,
+   "LATENT"
+  ],
+  [
+   81,
+   3,
+   0,
+   45,
+   1,
+   "VAE"
+  ],
+  [
+   82,
+   45,
+   0,
+   46,
+   0,
+   "IMAGE"
+  ],
+  [
+   83,
+   2,
+   0,
+   47,
+   0,
+   "CLIP"
+  ],
+  [
+   84,
+   4,
+   0,
+   48,
+   0,
+   "MODEL"
+  ],
+  [
+   85,
+   47,
+   0,
+   48,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   86,
+   5,
+   0,
+   48,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   87,
+   6,
+   0,
+   48,
+   3,
+   "LATENT"
+  ],
+  [
+   88,
+   48,
+   0,
+   49,
+   0,
+   "LATENT"
+  ],
+  [
+   89,
+   3,
+   0,
+   49,
+   1,
+   "VAE"
+  ],
+  [
+   90,
+   49,
+   0,
+   50,
+   0,
+   "IMAGE"
+  ],
+  [
+   91,
+   2,
+   0,
+   51,
+   0,
+   "CLIP"
+  ],
+  [
+   92,
+   4,
+   0,
+   52,
+   0,
+   "MODEL"
+  ],
+  [
+   93,
+   51,
+   0,
+   52,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   94,
+   5,
+   0,
+   52,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   95,
+   6,
+   0,
+   52,
+   3,
+   "LATENT"
+  ],
+  [
+   96,
+   52,
+   0,
+   53,
+   0,
+   "LATENT"
+  ],
+  [
+   97,
+   3,
+   0,
+   53,
+   1,
+   "VAE"
+  ],
+  [
+   98,
+   53,
+   0,
+   54,
+   0,
+   "IMAGE"
+  ],
+  [
+   99,
+   2,
+   0,
+   55,
+   0,
+   "CLIP"
+  ],
+  [
+   100,
+   4,
+   0,
+   56,
+   0,
+   "MODEL"
+  ],
+  [
+   101,
+   55,
+   0,
+   56,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   102,
+   5,
+   0,
+   56,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   103,
+   6,
+   0,
+   56,
+   3,
+   "LATENT"
+  ],
+  [
+   104,
+   56,
+   0,
+   57,
+   0,
+   "LATENT"
+  ],
+  [
+   105,
+   3,
+   0,
+   57,
+   1,
+   "VAE"
+  ],
+  [
+   106,
+   57,
+   0,
+   58,
+   0,
+   "IMAGE"
+  ],
+  [
+   107,
+   2,
+   0,
+   59,
+   0,
+   "CLIP"
+  ],
+  [
+   108,
+   4,
+   0,
+   60,
+   0,
+   "MODEL"
+  ],
+  [
+   109,
+   59,
+   0,
+   60,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   110,
+   5,
+   0,
+   60,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   111,
+   6,
+   0,
+   60,
+   3,
+   "LATENT"
+  ],
+  [
+   112,
+   60,
+   0,
+   61,
+   0,
+   "LATENT"
+  ],
+  [
+   113,
+   3,
+   0,
+   61,
+   1,
+   "VAE"
+  ],
+  [
+   114,
+   61,
+   0,
+   62,
+   0,
+   "IMAGE"
+  ],
+  [
+   115,
+   2,
+   0,
+   63,
+   0,
+   "CLIP"
+  ],
+  [
+   116,
+   4,
+   0,
+   64,
+   0,
+   "MODEL"
+  ],
+  [
+   117,
+   63,
+   0,
+   64,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   118,
+   5,
+   0,
+   64,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   119,
+   6,
+   0,
+   64,
+   3,
+   "LATENT"
+  ],
+  [
+   120,
+   64,
+   0,
+   65,
+   0,
+   "LATENT"
+  ],
+  [
+   121,
+   3,
+   0,
+   65,
+   1,
+   "VAE"
+  ],
+  [
+   122,
+   65,
+   0,
+   66,
+   0,
+   "IMAGE"
+  ],
+  [
+   123,
+   2,
+   0,
+   67,
+   0,
+   "CLIP"
+  ],
+  [
+   124,
+   4,
+   0,
+   68,
+   0,
+   "MODEL"
+  ],
+  [
+   125,
+   67,
+   0,
+   68,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   126,
+   5,
+   0,
+   68,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   127,
+   6,
+   0,
+   68,
+   3,
+   "LATENT"
+  ],
+  [
+   128,
+   68,
+   0,
+   69,
+   0,
+   "LATENT"
+  ],
+  [
+   129,
+   3,
+   0,
+   69,
+   1,
+   "VAE"
+  ],
+  [
+   130,
+   69,
+   0,
+   70,
+   0,
+   "IMAGE"
+  ],
+  [
+   131,
+   2,
+   0,
+   71,
+   0,
+   "CLIP"
+  ],
+  [
+   132,
+   4,
+   0,
+   72,
+   0,
+   "MODEL"
+  ],
+  [
+   133,
+   71,
+   0,
+   72,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   134,
+   5,
+   0,
+   72,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   135,
+   6,
+   0,
+   72,
+   3,
+   "LATENT"
+  ],
+  [
+   136,
+   72,
+   0,
+   73,
+   0,
+   "LATENT"
+  ],
+  [
+   137,
+   3,
+   0,
+   73,
+   1,
+   "VAE"
+  ],
+  [
+   138,
+   73,
+   0,
+   74,
+   0,
+   "IMAGE"
+  ],
+  [
+   139,
+   2,
+   0,
+   75,
+   0,
+   "CLIP"
+  ],
+  [
+   140,
+   4,
+   0,
+   76,
+   0,
+   "MODEL"
+  ],
+  [
+   141,
+   75,
+   0,
+   76,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   142,
+   5,
+   0,
+   76,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   143,
+   6,
+   0,
+   76,
+   3,
+   "LATENT"
+  ],
+  [
+   144,
+   76,
+   0,
+   77,
+   0,
+   "LATENT"
+  ],
+  [
+   145,
+   3,
+   0,
+   77,
+   1,
+   "VAE"
+  ],
+  [
+   146,
+   77,
+   0,
+   78,
+   0,
+   "IMAGE"
+  ],
+  [
+   147,
+   2,
+   0,
+   79,
+   0,
+   "CLIP"
+  ],
+  [
+   148,
+   4,
+   0,
+   80,
+   0,
+   "MODEL"
+  ],
+  [
+   149,
+   79,
+   0,
+   80,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   150,
+   5,
+   0,
+   80,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   151,
+   6,
+   0,
+   80,
+   3,
+   "LATENT"
+  ],
+  [
+   152,
+   80,
+   0,
+   81,
+   0,
+   "LATENT"
+  ],
+  [
+   153,
+   3,
+   0,
+   81,
+   1,
+   "VAE"
+  ],
+  [
+   154,
+   81,
+   0,
+   82,
+   0,
+   "IMAGE"
+  ],
+  [
+   155,
+   2,
+   0,
+   83,
+   0,
+   "CLIP"
+  ],
+  [
+   156,
+   4,
+   0,
+   84,
+   0,
+   "MODEL"
+  ],
+  [
+   157,
+   83,
+   0,
+   84,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   158,
+   5,
+   0,
+   84,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   159,
+   6,
+   0,
+   84,
+   3,
+   "LATENT"
+  ],
+  [
+   160,
+   84,
+   0,
+   85,
+   0,
+   "LATENT"
+  ],
+  [
+   161,
+   3,
+   0,
+   85,
+   1,
+   "VAE"
+  ],
+  [
+   162,
+   85,
+   0,
+   86,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.35,
+   "offset": [
+    900,
+    100
+   ]
+  }
+ },
+ "version": 0.4
+}

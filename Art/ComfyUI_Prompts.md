@@ -90,6 +90,51 @@ These are wide strips that repeat side to side. The game draws them behind the m
 
 Make the backgrounds **without** magenta. A transparent or white sky area is fine: white corners are removed automatically.
 
+For woods instead of bare ridges, use the misty forest set in section 7 for the same three files.
+
+## 7. Misty forest backdrop (dark woods in green fog)
+
+A dense old forest seen from the side: huge near-black trunks with short broken branches sticking out like thorns, row after row of thinner trunks fading into green fog, a heavy dark roof of leaves, ferns on the floor. It is written for the local ComfyUI with **Z-Image Turbo**, the same set-up as TrinhNguyenWar (`z_image_turbo_bf16`, `qwen_3_4b`, `ae`; 8 steps, cfg 1, `res_multistep` / `simple`).
+
+- **Ready-made workflow:** `ComfyUI/ManLife_Forest.json` has all four prompts below, each with its own sampler. Open it in ComfyUI and press Run. It saves to `ManLife/forest/<file>` in ComfyUI's output folder. After you edit a prompt here, rebuild it with `python Tools/make_forest_workflow.py`.
+- **At cfg 1, Z-Image ignores the negative prompt.** That is why each prompt says what to leave out ("no text, no people …") itself.
+- **Sky = magenta.** The three layers are cut out by the game, so everything above the treetops is flat `#FF00FF`. The fog *between* the trunks is solid green and stays. If a render shows pink fringes in the leaves, render it again with another seed.
+- **Seams:** Z-Image cannot paint a strip that repeats. `python Tools/make_seamless.py <render.png> Art/bg_far.png` turns magenta into transparency and blends the two ends so the strip tiles. That overwrites the existing `bg_*.png`, so keep a copy of the old ones first.
+- **Colour:** the game multiplies these layers by a grey that follows the time of day, so in the game they look about a third darker than the render. Paint them as bright as written here.
+- Try `forest_scene` first. It is one full frame of the look, not used by the game: if it looks right, the three layers will match it.
+
+### `forest_scene` – look test (not used by the game)
+
+1536 × 864 · fills the frame
+
+```
+16-bit pixel art background for a 2D side-scrolling game: a dense old forest seen exactly from the side at eye level, deep in a misty valley. In front stand four huge dark tree trunks, straight and tall, almost black brown with a dark green edge light, rough bark and short broken branch stubs sticking out sideways like thorns all the way up, their thick roots spreading into the ground. Behind them, row after row of thinner trunks fade step by step into a soft green fog, each row paler and greener than the one in front, the farthest ones only pale sage green silhouettes. A heavy roof of leaves closes the whole top of the picture, almost black green, its ragged lower edge hanging down between the trees in big leafy clumps; no sky is visible anywhere. On the forest floor, dark ferns, grass tufts and low brush in silhouette. A cool still light from above glows in the fog between the trunks. Limited palette of about 12 colours: near-black green #141a15, dark moss green #24382b, muted jade #3f6b50, foggy sage green #7fa58c, blackish brown #1e1a14. Clean hard square pixels, no anti-aliasing, no gradients inside shapes, crisp silhouettes, strong depth from colour alone. No text, no people, no animals, no path, no buildings, no frame, no border.
+```
+
+### `bg_far` – farthest trees in the fog
+
+2048 × 512 · magenta sky, cut out by the game
+
+```
+16-bit pixel art parallax background layer for a 2D side-scrolling game, the farthest layer of a misty forest seen exactly from the side. A long, even row of tall thin tree trunks with small rounded crowns, all in one pale foggy sage green #8fb39a with only slightly darker green shapes #7aa088, almost lost in the fog, no detail. The trunks stand close together across the whole width and fill the lower two thirds of the picture; the fog between them is solid pale green, never empty and never pink. The crowns make a soft, gently wavy line across the upper third, at about the same height from the left edge to the right edge, and the row runs off both sides without a gap or an end. Above the crowns the sky is flat pure magenta #FF00FF, one single solid colour with no gradient, no clouds, no sun. Clean hard square pixels, no anti-aliasing, limited palette of 4 greens. No single big tree, no light rays, no ground detail, no text, no people, no animals, no buildings, no frame.
+```
+
+### `bg_mid` – middle rows of trunks
+
+2048 × 512 · magenta sky, cut out by the game
+
+```
+16-bit pixel art parallax background layer for a 2D side-scrolling game, the middle layer of a misty forest seen exactly from the side. A dense row of tall tree trunks in muted jade green #4e7a60 with darker green #3a5f4a bark, a few short broken branch stubs sticking out sideways, standing close together across the whole width, some in front of others. Between the trunks soft green fog #6f9a7f, solid colour, never empty and never pink. Their crowns join into a band of rounded dark green leaf clumps #34553f along the top quarter, with a ragged lower edge hanging between the trunks; the band runs at the same height from the left edge to the right edge without a gap or an end. Along the bottom edge, a low line of dark green ferns and brush silhouettes. Above the leaves the sky is flat pure magenta #FF00FF, one single solid colour with no gradient, no clouds, no sun. Clean hard square pixels, no anti-aliasing, limited palette of 5 greens. No light rays, no text, no people, no animals, no path, no buildings, no frame.
+```
+
+### `bg_forest` – nearest backdrop: the big dark trunks
+
+2048 × 512 · magenta sky, cut out by the game
+
+```
+16-bit pixel art parallax background layer for a 2D side-scrolling game, the nearest backdrop layer of a dark old forest seen exactly from the side. Five or six huge, straight, dark tree trunks spread evenly across the width, almost black brown #1e1a14 and dark green-black #1a241d, with a thin dark green edge light #2f4a37 on one side, rough bark, and short broken branch stubs sticking out sideways like thorns all the way up; thick roots spreading into the ground at their feet. Between the big trunks, thinner dark green trunks #2c4535 and soft green fog #4f7a5e, solid colour, never empty and never pink. Along the bottom, a thick dark band of ferns, grass tufts and low brush #1c2a20 running from edge to edge. Along the top, the crowns join into a heavy roof of near-black green leaves #141a15 with big ragged leafy clumps hanging down between the trunks; the roof runs from the left edge to the right edge without a gap or an end. Above the roof only a thin strip of flat pure magenta #FF00FF, one single solid colour with no gradient. Clean hard square pixels, no anti-aliasing, limited palette of 6 dark greens and browns, crisp silhouettes. No light rays, no text, no people, no animals, no path, no buildings, no frame.
+```
+
 ## Order to make them
 
 1. `man.png`, `wife.png`: the most visible.

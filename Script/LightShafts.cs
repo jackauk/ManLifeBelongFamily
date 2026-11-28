@@ -39,7 +39,7 @@ public partial class LightShafts : Node2D
             if (dense < 0.25f)
                 continue;
             float a = Strength * dense * (0.55f + 0.45f * Mathf.Sin(t * 0.45f + phase)) * (0.8f + 0.2f * Mathf.Sin(t * 1.7f + phase * 3f));
-            float top = World.CanopyBottom(s) + 2.6f;
+            float top = World.SurfaceHeight(s) + 3.6f;              // among the crowns, at the top of the view
             float sb = s + Slant * (top - World.SurfaceHeight(s));
             float hb = World.SurfaceHeight(sb) - 0.05f;
             var pts = new[] { At(s - w / 2f, top), At(s + w / 2f, top), At(sb + w * 0.8f, hb), At(sb - w * 0.8f, hb) };

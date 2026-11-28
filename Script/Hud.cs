@@ -31,6 +31,10 @@ public partial class Hud : Control
     public int DayNumber = 1;
     public string Prompt;
     public string PromptKey = "E";
+    public float PromptProgress = -1f;                    // 0..1: a bar under the prompt (digging); < 0 none
+    public string Prompt2;                                // a second choice, shown above the first
+    public string PromptKey2 = "F";
+    public bool WifeHome;                                 // she has gone home instead of waiting (he told her in the morning)
     public bool ShowHelp = true;
     public bool Indoors;
     public string Status;                                 // replaces the time-of-day status when set
@@ -234,6 +238,7 @@ public partial class Hud : Control
         else if (Day.Hour < Config.WifeComesHour) status = "AFTERNOON";
         else if (Day.Hour < set - 1.5f) status = $"{wife} WAITS AT THE FOOT";
         else if (Day.Hour < set) { status = "SUN IS LOW - GO HOME!"; sc = Blinking(3) ? Warn : Gold; }
+        else if (WifeHome) status = $"NIGHT - {wife} WENT HOME";
         else { status = $"NIGHT - {wife} IS WAITING"; sc = Blinking(2) ? Warn : Dim; }
         if (Status == null && Weather != null && Weather.Raining) { status = "RAINING - SLIPPERY PATH"; sc = new Color("9ee6ff"); }
         else if (Status == null && Weather != null && Weather.Snowing) { status = "SNOWING - SLOW GOING"; sc = Ink; }
@@ -342,20 +347,36 @@ public partial class Hud : Control
 
     void DrawPrompt(Vector2 size)
     {
-        if (string.IsNullOrEmpty(Prompt) || eveningOpen)
+        if (eveningOpen)
             return;
-        float textW = PixelFont.Width(Prompt, Text);
-        float keyW = Mathf.Max(9 * Px, PixelFont.Width(PromptKey, Text) + 4 * Px);
+        if (!string.IsNullOrEmpty(Prompt2))
+            DrawKeyPrompt(size, PromptKey2, Prompt2, size.Y - 120 - 13 * Px - 10, -1f);
+        if (!string.IsNullOrEmpty(Prompt))
+            DrawKeyPrompt(size, PromptKey, Prompt, size.Y - 120, PromptProgress);
+    }
+
+    // A key cap and what it does, centred across the screen at height y; progress >= 0 adds a bar under it.
+    void DrawKeyPrompt(Vector2 size, string keyName, string text, float y, float progress)
+    {
+        float textW = PixelFont.Width(text, Text);
+        float keyW = Mathf.Max(9 * Px, PixelFont.Width(keyName, Text) + 4 * Px);
         float w = textW + keyW + 6 * Px;
-        var r = new Rect2(Mathf.Round(size.X * 0.5f - w * 0.5f), size.Y - 120, w, 13 * Px);
+        var r = new Rect2(Mathf.Round(size.X * 0.5f - w * 0.5f), y, w, 13 * Px);
         PixelArt.Panel(this, r, Px);
         // The key cap, bouncing.
         float hop = (int)(time * 4) % 2 == 0 ? 0 : Px;
         var key = new Rect2(r.Position.X + 3 * Px, r.Position.Y + 2 * Px - hop, keyW, 9 * Px);
         DrawRect(new Rect2(key.Position + new Vector2(0, Px), key.Size), new Color("7d7a8c"));
         DrawRect(key, Ink);
-        PixelFont.DrawCentered(this, PromptKey, new Vector2(key.Position.X + key.Size.X * 0.5f, key.Position.Y + Px), Text, new Color("1a1420"));
-        PixelFont.Draw(this, Prompt, new Vector2(key.End.X + 2 * Px, r.Position.Y + 4 * Px), Text, Ink);
+        PixelFont.DrawCentered(this, keyName, new Vector2(key.Position.X + key.Size.X * 0.5f, key.Position.Y + Px), Text, new Color("1a1420"));
+        PixelFont.Draw(this, text, new Vector2(key.End.X + 2 * Px, r.Position.Y + 4 * Px), Text, Ink);
+        if (progress >= 0f)
+        {
+            // How far it is dug out.
+            var bar = new Rect2(r.Position.X + 3 * Px, r.End.Y + 2 * Px, r.Size.X - 6 * Px, 3 * Px);
+            DrawRect(bar.Grow(Px), new Color("1a1420"));
+            DrawRect(new Rect2(bar.Position, new Vector2(Mathf.Floor(bar.Size.X * Mathf.Clamp(progress, 0f, 1f) / Px) * Px, bar.Size.Y)), LoadCol);
+        }
     }
 
     void DrawCompass(Vector2 size)
@@ -367,6 +388,15 @@ public partial class Hud : Control
         var r = new Rect2(size.X - 212, size.Y - 76, 200, 64);
         PixelArt.Panel(this, r, Px);
         var iconCentre = new Vector2(r.Position.X + 4 * Px + 14, r.Position.Y + r.Size.Y * 0.5f);
+        if (World.InDeepForest(Man.S))
+        {
+            // In the deep forest only the way back out matters: left, along the old path.
+            bool late = World.DeepDanger > 0.3f;
+            PixelArt.Arrow(this, iconCentre, -Mathf.Pi / 2f, 11, 2, late && Blinking(3) ? Warn : Gold);
+            PixelFont.Draw(this, "DEEP FOREST", new Vector2(r.Position.X + 52, r.Position.Y + 4 * Px), Text, Ink);
+            PixelFont.Draw(this, $"WAY OUT {Man.S - Climb2D.DeepForestStart:0} M", new Vector2(r.Position.X + 52, r.Position.Y + 4 * Px + 22), Text, late ? Warn : Dim);
+            return;
+        }
         if (atFoot)
             PixelArt.Draw(this, "mountain", iconCentre - new Vector2(13, 13), Px, time);
         else
@@ -379,7 +409,7 @@ public partial class Hud : Control
         PixelFont.Draw(this, atFoot ? "AT THE FOOT" : $"FOOT {dist:0} M", new Vector2(tx, r.Position.Y + 4 * Px), Text, Ink);
         float down = Man.Height;
         string wife = Family.Wife.PersonName;
-        string second = atFoot ? (Day.Hour >= Config.WifeComesHour ? $"{wife} IS HERE" : $"{wife} AT {DayCycle.Clock(Config.WifeComesHour)}")
+        string second = atFoot ? (WifeHome ? $"{wife} WENT HOME" : Day.Hour >= Config.WifeComesHour ? $"{wife} IS HERE" : $"{wife} AT {DayCycle.Clock(Config.WifeComesHour)}")
             : down < 2f ? "LEVEL" : $"DOWN {down:0} M";
         PixelFont.Draw(this, second, new Vector2(tx, r.Position.Y + 4 * Px + 22), Text, Dim);
     }
@@ -389,8 +419,8 @@ public partial class Hud : Control
         string[] lines =
         {
             "A/D WALK   SHIFT RUN   SPACE JUMP",
-            "W GO AROUND A HOLE",
-            "E PICK UP / GIVE   T HURRY TIME",
+            "W HOLE TRAIL / OLD PATH  T HURRY",
+            "E PICK UP / GIVE   HOLD E DIG",
             "WHEEL ZOOM   H HIDE",
         };
         float w = PixelFont.Width(lines[0], Text) + 8 * Px;

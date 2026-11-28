@@ -24,6 +24,11 @@ public static class ArtLibrary
     // were laid out in 16-per-metre pixels are multiplied by this.
     public const float Px = Ppm / 16f;
     public const int PersonFrames = 7;
+    // The woods (trees, bushes, trunks, rocks) are less blocky than the rest: their art is prepared this
+    // many times finer than Ppm (63 px per metre, about one view pixel at the usual zoom) and drawn
+    // scaled down by as much, smoothly filtered. Detail() tells a texture's factor (1: plain).
+    public const int ForestDetail = 3;
+    public static int Detail(Texture2D t) => t != null && t.HasMeta("detail") ? (int)t.GetMeta("detail") : 1;
 
     static readonly Dictionary<string, Texture2D> Cache = new();
     static readonly Dictionary<string, Texture2D[]> FrameCache = new();
@@ -33,7 +38,14 @@ public static class ArtLibrary
     public static Texture2D Get(string key, Func<Image> placeholder, params string[] fallbacks) => GetSized(key, 0, true, placeholder, fallbacks);
 
     // As Get, with the art fitted to `height` (0: the placeholder's height) and, if `outline`, edged.
-    public static Texture2D GetSized(string key, int height, bool outline, Func<Image> placeholder, params string[] fallbacks)
+    public static Texture2D GetSized(string key, int height, bool outline, Func<Image> placeholder, params string[] fallbacks) =>
+        Load(key, height, outline, 1, placeholder, fallbacks);
+
+    // As Get, for the woods (trees, bushes, rocks): real art is prepared ForestDetail times finer (the drawn placeholders stay plain).
+    static Texture2D GetFine(string key, Func<Image> placeholder, params string[] fallbacks) =>
+        Load(key, 0, true, ForestDetail, placeholder, fallbacks);
+
+    static Texture2D Load(string key, int height, bool outline, int detail, Func<Image> placeholder, string[] fallbacks)
     {
         if (Cache.TryGetValue(key, out var t))
             return t;
@@ -43,12 +55,24 @@ public static class ArtLibrary
             Image art = LoadArt(name);
             if (art != null)
             {
-                t = ImageTexture.CreateFromImage(Prepare(art, Mathf.RoundToInt((height > 0 ? height : ph.GetHeight()) * Px), outline));
+                t = Fine(Prepare(art, Mathf.RoundToInt((height > 0 ? height : ph.GetHeight()) * Px * detail), outline), detail);
                 break;
             }
         }
         t ??= ImageTexture.CreateFromImage(ph);
         Cache[key] = t;
+        return t;
+    }
+
+    // A texture `detail` times finer than the world grid: mipmapped (so it shrinks cleanly at any
+    // zoom) and tagged with its factor for Detail().
+    static Texture2D Fine(Image img, int detail)
+    {
+        if (detail <= 1)
+            return ImageTexture.CreateFromImage(img);
+        img.GenerateMipmaps();
+        var t = ImageTexture.CreateFromImage(img);
+        t.SetMeta("detail", detail);
         return t;
     }
 
@@ -137,7 +161,8 @@ public static class ArtLibrary
     }
 
     // The runs of solid pixels across (or down) an area, as (start, end) pairs, with small gaps
-    // inside a figure merged. Falls back to `expected` equal slices if it cannot find them.
+    // inside a figure merged. Falls back to `expected` equal slices if it cannot find them; with
+    // `expected` 0, returns however many it finds.
     static List<Vector2I> Bands(Image img, Rect2I area, bool alongX, int expected)
     {
         int length = alongX ? area.Size.X : area.Size.Y;
@@ -166,8 +191,8 @@ public static class ArtLibrary
             }
         }
         // Drop specks, keep the biggest `expected` runs in order.
-        bands.RemoveAll(b => b.Y - b.X < length / (expected * 6));
-        if (bands.Count != expected)
+        bands.RemoveAll(b => b.Y - b.X < length / (Mathf.Max(expected, 5) * 6));
+        if (expected > 0 && bands.Count != expected)
         {
             bands.Clear();
             int step = length / expected, origin = alongX ? area.Position.X : area.Position.Y;
@@ -430,7 +455,7 @@ public static class ArtLibrary
     static readonly Color Bark = new(0.4f, 0.26f, 0.15f);
 
     // A pine `size` (0 small .. 2 tall) for the season.
-    public static Texture2D Pine(int size, string season) => Get($"pine_{size}_{season}", () =>
+    public static Texture2D Pine(int size, string season) => GetFine($"pine_{size}_{season}", () =>
     {
         int h = size switch { 0 => 44, 1 => 70, _ => 104 };
         int w = (int)(h * 0.5f) | 1;
@@ -462,7 +487,7 @@ public static class ArtLibrary
     }, $"pine_2_{season}", $"pine_{size}");
 
     // A round broadleaf tree for the season (bare branches in winter, blossom in spring).
-    public static Texture2D RoundTree(int size, string season) => Get($"round_{size}_{season}", () =>
+    public static Texture2D RoundTree(int size, string season) => GetFine($"round_{size}_{season}", () =>
     {
         int h = size == 0 ? 40 : 56;
         int w = (int)(h * 0.8f) | 1;
@@ -500,7 +525,7 @@ public static class ArtLibrary
         return Outlined(img);
     }, $"round_1_{season}", $"round_{size}");
 
-    public static Texture2D Bush(int variant, string season) => Get($"bush_{variant}_{season}", () =>
+    public static Texture2D Bush(int variant, string season) => GetFine($"bush_{variant}_{season}", () =>
     {
         int w = variant == 0 ? 26 : 34, h = variant == 0 ? 16 : 20;
         var img = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
@@ -524,7 +549,7 @@ public static class ArtLibrary
         return Outlined(img);
     }, $"bush_1_{season}", $"bush_{variant}");
 
-    public static Texture2D Rock(int variant, string season = "") => Get(season == "winter" ? $"rock_{variant}_snow" : $"rock_{variant}", () =>
+    public static Texture2D Rock(int variant, string season = "") => GetFine(season == "winter" ? $"rock_{variant}_snow" : $"rock_{variant}", () =>
     {
         int w = 14 + variant * 8, h = 9 + variant * 4;
         var img = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
@@ -536,24 +561,170 @@ public static class ArtLibrary
 
     // ---------- Deep woods ----------
 
-    // Bare tree trunks for the woods, Art/trunk_<level>_<shape>.png: level 0 the darkest, passing
-    // in front of him, up to level 3, the palest, far back in the fog (the lightness is painted in).
-    // Only the near two levels get the dark outline, so the far ones melt into the mist. There is no
-    // drawn placeholder: a level with no pictures simply has no trunks.
-    public const int TrunkLevels = 4, TrunkShapes = 5;
-    static readonly float[] TrunkMetres = { 11f, 10f, 9f, 8f };
+    // The trees of the woods, in four levels of depth: level 0 the darkest, passing in front of him,
+    // up to level 3, the palest, far back in the fog (the lightness is painted in). Each tree is a
+    // bare trunk (Trunks) with a leafy crown (Crowns) over its top; side by side, the crowns make
+    // the roof of leaves over the path. Only the near two levels get the dark outline, so the far
+    // ones melt into the mist. A level with no pictures gets drawn stand-ins in its colours.
+    public const int TrunkLevels = 4, TrunkShapes = 5, CrownShapes = 3;
+    // Heights by level (m): the trunk, and the crown, whose top is CrownOver above the trunk's top
+    // (so the trunk's cut-off top is always hidden). The crowns' lower edge comes out 2-3 m over
+    // the ground, low enough to hang into the top of the view at the usual zoom.
+    public static readonly float[] TrunkMetres = { 7.5f, 6.5f, 6.5f, 6f };
+    public static readonly float[] CrownMetres = { 5f, 5f, 4.5f, 4f };
+    public const float CrownOver = 0.5f;
+    // Each level's colours, matching the prompts: bark (shadow, main, edge light), leaves (dark, main, light).
+    static readonly Color[][] LevelBark =
+    {
+        new[] { new Color("#141a15"), new Color("#1b1712"), new Color("#2f4a37") },
+        new[] { new Color("#1c2620"), new Color("#26332b"), new Color("#3d5a46") },
+        new[] { new Color("#3f6b50"), new Color("#4e7a60"), new Color("#5a8a6c") },
+        new[] { new Color("#7fa58c"), new Color("#8fb39a"), new Color("#96b9a1") },
+    };
+    static readonly Color[][] LevelLeaves =
+    {
+        new[] { new Color("#0f1a12"), new Color("#18291c"), new Color("#2a4630") },
+        new[] { new Color("#1a2e20"), new Color("#24402b"), new Color("#3b6142") },
+        new[] { new Color("#426e54"), new Color("#4f7d61"), new Color("#5f8f70") },
+        new[] { new Color("#84a991"), new Color("#90b49b"), new Color("#9cbea6") },
+    };
+    static readonly Dictionary<int, List<Texture2D>> TrunkCache = new();
+    static readonly Dictionary<string, List<Texture2D>> CrownCache = new();
 
+    // A level's trunks: single pictures Art/trunk_<level>_<shape>.png (ComfyUI), and sheets of
+    // trunks side by side Art/trunks_<level>.png, trunks_<level>_b.png, _c ... (ChatGPT), cut at
+    // the empty gaps between them.
     public static List<Texture2D> Trunks(int level)
     {
-        var found = new List<Texture2D>();
+        if (TrunkCache.TryGetValue(level, out var found))
+            return found;
+        found = TrunkCache[level] = new List<Texture2D>();
+        int height = Mathf.RoundToInt(TrunkMetres[level] * Ppm * ForestDetail);
+        bool outline = level <= 1;
         for (int shape = 0; shape < TrunkShapes; shape++)
         {
-            string name = $"trunk_{level}_{shape}";
-            if (HasArt(name))
-                found.Add(GetSized(name, Mathf.RoundToInt(TrunkMetres[level] * 16f), level <= 1,
-                    () => Image.CreateEmpty(1, 1, false, Image.Format.Rgba8)));
+            Image art = LoadArt($"trunk_{level}_{shape}");
+            if (art != null)
+                found.Add(Fine(Prepare(art, height, outline), ForestDetail));
         }
+        foreach (string suffix in new[] { "", "_b", "_c", "_d", "_e" })
+        {
+            Image sheet = LoadArt($"trunks_{level}{suffix}");
+            if (sheet == null)
+                continue;
+            sheet = KeyBackground(sheet);
+            int w = sheet.GetWidth(), h = sheet.GetHeight();
+            foreach (var col in Bands(sheet, new Rect2I(0, 0, w, h), true, 0))
+            {
+                // A little either side, so the stubs at the edge of a trunk are not clipped.
+                int x0 = Mathf.Max(0, col.X - 2), x1 = Mathf.Min(w, col.Y + 2);
+                found.Add(Fine(Prepare(sheet.GetRegion(new Rect2I(x0, 0, x1 - x0, h)), height, outline), ForestDetail));
+            }
+        }
+        if (found.Count == 0)
+            for (int v = 0; v < 2; v++)
+                found.Add(ImageTexture.CreateFromImage(DrawnTrunk(level, v)));
         return found;
+    }
+
+    // A level's crowns for the season: Art/crown_<level>_<shape>_<season>.png, or the all-year
+    // Art/crown_<level>_<shape>.png (ComfyUI, Art/ComfyUI_Prompts.md section 8).
+    public static List<Texture2D> Crowns(int level, string season)
+    {
+        string key = $"{level}:{season}";
+        if (CrownCache.TryGetValue(key, out var found))
+            return found;
+        found = CrownCache[key] = new List<Texture2D>();
+        int height = Mathf.RoundToInt(CrownMetres[level] * Ppm * ForestDetail);
+        for (int shape = 0; shape < CrownShapes; shape++)
+        {
+            Image art = LoadArt($"crown_{level}_{shape}_{season}") ?? LoadArt($"crown_{level}_{shape}");
+            if (art != null)
+                found.Add(Fine(Prepare(art, height, level <= 1), ForestDetail));
+        }
+        if (found.Count == 0)
+            for (int v = 0; v < CrownShapes; v++)
+                found.Add(ImageTexture.CreateFromImage(DrawnCrown(level, v, season)));
+        return found;
+    }
+
+    // Stand-in trunk: straight, lit down its left edge, flaring into roots at the foot, a few stubs.
+    static Image DrawnTrunk(int level, int variant)
+    {
+        int h = Mathf.RoundToInt(TrunkMetres[level] * Ppm), tw = variant == 0 ? 11 : 8, w = tw + 8;
+        var img = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
+        Color shadow = LevelBark[level][0], main = LevelBark[level][1], edge = LevelBark[level][2];
+        var rng = new RandomNumberGenerator { Seed = (ulong)(level * 13 + variant * 5 + 1) };
+        int x0 = (w - tw) / 2;
+        for (int y = 0; y < h; y++)
+        {
+            int flare = Mathf.Max(0, 4 - (h - 1 - y));                 // roots: wider over the last few pixels
+            for (int x = x0 - flare; x < x0 + tw + flare; x++)
+            {
+                int i = x - x0;
+                img.SetPixel(x, y, i < 2 ? edge : i >= tw - tw / 3 ? shadow : (y * 7 + x * 3) % 11 == 0 ? shadow : main);
+            }
+        }
+        for (int k = 0; k < 4; k++)
+        {
+            int y = rng.RandiRange(h / 6, h * 2 / 3), left = rng.Randf() < 0.5f ? 1 : 0;
+            for (int j = 1; j <= 3; j++)
+                img.SetPixel(left == 1 ? x0 - j : x0 + tw - 1 + j, y - j / 2, shadow);
+        }
+        return level <= 1 ? Outlined(img) : img;
+    }
+
+    // Stand-in crown: a wide mass of leaf clumps, each lit on its upper left and dark to the lower
+    // right, with a ragged underside and sprigs hanging down; snow on the clumps in winter, some
+    // turning in autumn.
+    static Image DrawnCrown(int level, int variant, string season)
+    {
+        int h = Mathf.RoundToInt(CrownMetres[level] * Ppm), w = Mathf.RoundToInt(h * (1.3f + variant * 0.1f));
+        var img = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
+        Color dark = LevelLeaves[level][0], main = LevelLeaves[level][1], light = LevelLeaves[level][2];
+        float fog = level / 3f * 0.6f;                                 // seasonal colours fade with the leaves' own
+        Color snow = Snow.Lerp(light, fog), turn = new Color(0.55f, 0.3f, 0.1f).Lerp(main, fog);
+        var rng = new RandomNumberGenerator { Seed = (ulong)(level * 31 + variant * 7 + 5) };
+        var clumps = new List<(int x, int y, int r)>();
+        for (int i = 0; i < 16; i++)
+        {
+            int r = Mathf.RoundToInt(h * rng.RandfRange(0.13f, 0.22f));
+            float a = rng.RandfRange(0f, Mathf.Tau), d = Mathf.Sqrt(rng.Randf());
+            int cx = Mathf.Clamp(Mathf.RoundToInt(w / 2f + Mathf.Cos(a) * d * (w / 2f - r - 2)), r + 1, w - r - 2);
+            int cy = Mathf.Clamp(Mathf.RoundToInt(h * 0.47f + Mathf.Sin(a) * d * (h * 0.47f - r - 2)), r + 1, h - r - 8);
+            clumps.Add((cx, cy, r));
+        }
+        clumps.Sort((p, q) => p.y.CompareTo(q.y));                    // lower clumps overlap the ones above
+        foreach (var (cx, cy, r) in clumps)
+        {
+            bool turned = season == "autumn" && rng.Randf() < 0.35f;
+            for (int y = -r; y <= r; y++)
+                for (int x = -r; x <= r; x++)
+                {
+                    float d = Mathf.Sqrt(x * x + y * y) / r;
+                    if (d > 1f + rng.RandfRange(-0.12f, 0.05f))
+                        continue;
+                    float lit = (x + y) / (float)r;
+                    Color c = lit < -0.55f ? light : lit > 0.45f || d > 0.86f && lit > 0f ? dark : main;
+                    if (turned) c = c.Lerp(turn, 0.6f);
+                    if (season == "winter" && y < -r * 0.55f && lit < 0.2f) c = snow;
+                    img.SetPixel(cx + x, cy + y, c);
+                }
+        }
+        // Sprigs hanging from the underside.
+        for (int k = 0; k < w / 6; k++)
+        {
+            int x = rng.RandiRange(3, w - 4), y = h - 1;
+            while (y > 0 && img.GetPixel(x, y).A < 0.5f) y--;
+            if (y <= h / 2) continue;
+            int len = rng.RandiRange(2, 7);
+            for (int j = 1; j <= len && y + j < h; j++)
+            {
+                img.SetPixel(x, y + j, j == len ? dark : main);
+                if (j < len / 2) img.SetPixel(x + 1, y + j, dark);
+            }
+        }
+        return level <= 1 ? Outlined(img) : img;
     }
 
     // A white puff of cloud; tinted by the sky when drawn.
@@ -603,6 +774,53 @@ public static class ArtLibrary
                 Ellipse(img, 7, 10, 5, 2, stone.Lightened(0.1f));
                 Ellipse(img, 7, 6, 3, 2, stone);
                 Ellipse(img, 7, 3, 2, 1, stone.Lightened(0.15f));
+                break;
+            // Where the old path leaves the mountain path: a grey, leaning post with a faded red cloth.
+            case "old_post":
+                img = Image.CreateEmpty(14, 32, false, Image.Format.Rgba8);
+                for (int y = 2; y < 32; y++)
+                    Rect(img, 5 + (32 - y) / 12, y, 3, 1, new Color(0.36f, 0.33f, 0.3f));
+                Rect(img, 4, 8, 6, 2, new Color(0.25f, 0.22f, 0.2f));
+                Rect(img, 9, 9, 2, 7, new Color(0.55f, 0.18f, 0.16f));
+                Rect(img, 10, 15, 1, 3, new Color(0.45f, 0.15f, 0.13f));
+                break;
+            // Traces of the people the deep forest kept (Climb2D.Traces).
+            case "old_shrine":
+                img = Image.CreateEmpty(18, 22, false, Image.Format.Rgba8);
+                var moss = new Color(0.3f, 0.38f, 0.28f);
+                var grey = new Color(0.45f, 0.45f, 0.42f);
+                Rect(img, 2, 18, 14, 4, grey.Darkened(0.2f));
+                Rect(img, 4, 8, 10, 10, grey);
+                Rect(img, 7, 11, 4, 5, new Color(0.12f, 0.1f, 0.1f));
+                Rect(img, 1, 5, 16, 3, grey.Darkened(0.1f));
+                Rect(img, 3, 3, 12, 2, moss);
+                Rect(img, 8, 13, 1, 3, new Color(0.6f, 0.5f, 0.3f));
+                Rect(img, 10, 13, 1, 3, new Color(0.6f, 0.5f, 0.3f));
+                break;
+            case "lost_basket":
+                img = Image.CreateEmpty(12, 10, false, Image.Format.Rgba8);
+                var rot = new Color(0.4f, 0.32f, 0.2f);
+                for (int y = 2; y < 10; y++)
+                    for (int x = y >= 8 ? 1 : 0; x < (y >= 8 ? 11 : 12); x++)
+                        if ((x * 3 + y * 5) % 7 != 0)                  // holes where the weave has rotted
+                            img.SetPixel(x, y, (x + y) % 2 == 0 ? rot : rot.Darkened(0.3f));
+                Rect(img, 0, 2, 12, 1, new Color(0.3f, 0.38f, 0.25f));
+                break;
+            case "broken_lantern":
+                img = Image.CreateEmpty(16, 26, false, Image.Format.Rgba8);
+                Rect(img, 2, 0, 2, 26, darkWood);
+                Rect(img, 2, 2, 11, 2, darkWood);
+                Rect(img, 10, 4, 1, 4, new Color(0.2f, 0.2f, 0.2f));
+                Rect(img, 8, 8, 5, 6, new Color(0.55f, 0.5f, 0.42f));
+                Rect(img, 9, 10, 3, 3, new Color(0.15f, 0.13f, 0.12f));
+                Rect(img, 12, 8, 1, 6, new Color(0.3f, 0.28f, 0.25f));
+                break;
+            case "old_hat":
+                img = Image.CreateEmpty(16, 7, false, Image.Format.Rgba8);
+                var straw = new Color(0.52f, 0.5f, 0.38f);
+                for (int y = 0; y < 6; y++)
+                    Rect(img, 7 - y - (y > 3 ? 2 : 0), y + 1, 2 + 2 * y + (y > 3 ? 4 : 0), 1, y % 2 == 0 ? straw : straw.Darkened(0.2f));
+                Rect(img, 3, 6, 4, 1, new Color(0.3f, 0.38f, 0.25f));
                 break;
             default: // log
                 img = Image.CreateEmpty(30, 9, false, Image.Format.Rgba8);
@@ -656,6 +874,52 @@ public static class ArtLibrary
     }
 
     // A dark one-pixel outline round everything drawn: the classic pixel-art edge.
+    // ---------- The house (3D) ----------
+    // Pictures for the room (Art/room_*.png, Art/ComfyUI_Prompts.md section 10), each null when the
+    // file is missing so the room keeps its plain colours. All are mipmapped: the room is seen at an
+    // angle and from afar, and Pixel.gdshader makes the pixels afterwards.
+
+    // A surface texture, shrunk to `size` square and mirrored into a 2x2 tile, so its edges always
+    // meet when it repeats, however the picture was painted.
+    public static Texture2D RoomTexture(string name, int size) => Room($"tex:{name}:{size}", name, art =>
+    {
+        art.Resize(size, size, Image.Interpolation.Lanczos);
+        var tile = Image.CreateEmpty(size * 2, size * 2, false, Image.Format.Rgba8);
+        for (int k = 0; k < 4; k++)
+        {
+            var part = (Image)art.Duplicate();
+            if ((k & 1) != 0) part.FlipX();
+            if ((k & 2) != 0) part.FlipY();
+            tile.BlitRect(part, new Rect2I(0, 0, size, size), new Vector2I((k & 1) * size, (k >> 1) * size));
+        }
+        return tile;
+    });
+
+    // A painting that covers a whole wall or the floor once, shrunk to `width` pixels wide.
+    public static Texture2D RoomPainting(string name, int width) => Room($"paint:{name}:{width}", name, art =>
+    {
+        art.Resize(width, Mathf.Max(1, Mathf.RoundToInt(art.GetHeight() * width / (float)art.GetWidth())), Image.Interpolation.Lanczos);
+        return art;
+    });
+
+    // A cut-out thing hung on a wall: background out, trimmed, `height` pixels tall, hard-edged.
+    public static Texture2D RoomPiece(string name, int height) => Room($"piece:{name}:{height}", name, art => Prepare(art, height, false));
+
+    static Texture2D Room(string key, string name, Func<Image, Image> make)
+    {
+        if (Cache.TryGetValue(key, out var t))
+            return t;
+        Image art = LoadArt(name);
+        if (art != null)
+        {
+            Image img = make(art);
+            img.GenerateMipmaps();
+            t = ImageTexture.CreateFromImage(img);
+        }
+        Cache[key] = t;
+        return t;
+    }
+
     static Image Outlined(Image img)
     {
         int w = img.GetWidth(), h = img.GetHeight();

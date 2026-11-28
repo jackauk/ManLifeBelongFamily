@@ -81,7 +81,14 @@ public static class PixelArt
             new[] { "..lll....", ".lllll...", "llllllll.", "dddddddd.", ".........", ".w...w...", "...w...w.", ".w...w...", "........." },
             new[] { "..lll....", ".lllll...", "llllllll.", "dddddddd.", "...w...w.", ".........", ".w...w...", "...w...w.", ".w...w..." },
         },
+        // Dug out of the earth: the top shows above the ground until he digs it up.
+        ["ginseng"] = new[] { new[] { "...rRr...", ".g..r..g.", "ggg.G.ggg", "..ggGgg..", "....G....", "...sss...", "..ssbss..", ".s.sbs.s.", ".s..s..s." } },
+        ["bambooshoot"] = new[] { new[] { "....g....", "....G....", "...yGb...", "...bBb...", "..ybBby..", "..bBbBb..", ".ybBbBby.", ".bBbBbBb.", "..wwwww.." } },
         ["pinenut"] = new[] { new[] { "....G....", "...bBb...", "..bBbBb..", "..BbBbB..", "..bBbBb..", "..BbBbB..", "...bBb...", "....b....", "........." } },
+        // The rare goods of the deep forest; agarwood is dug out of a dead tree.
+        ["lingzhi"] = new[] { new[] { ".........", "..yyyyy..", ".yRRRRRy.", "yRrrrrrRy", "yRrRrRrRy", ".RRRRRRR.", "....b....", "....b....", "...BBB..." } },
+        ["orchid"] = new[] { new[] { "...mmm...", "..mmwmm..", "...mpm...", "....G.mm.", "...G.mwm.", "..G...m..", "..G......", ".gg.gg...", "..ggg...." } },
+        ["agarwood"] = new[] { new[] { "....h....", "...hhb...", "..hBhBb..", ".hBkhBbb.", ".BhBkhBb.", ".hkBhBkh.", "..BhkBh..", "...hBh...", "........." } },
         ["check"] = new[]
         {
             new[] { ".........", ".......g.", "......gg.", ".g...gg..", ".gg.gg...", "..ggg....", "...g.....", ".........", "........." },

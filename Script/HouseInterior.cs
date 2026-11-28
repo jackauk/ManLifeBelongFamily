@@ -45,11 +45,13 @@ public partial class HouseInterior : Node3D
         Position = Origin;
         Visible = false;
 
+        // Plain colours, or the pictures from Art/room_*.png where they exist (ComfyUI_Prompts.md
+        // section 10): textures on the timber, stones and mats, a painting over each wall and the floor.
         var floor = Body.Material(new Color(0.42f, 0.28f, 0.17f));
         var wall = Body.Material(new Color(0.62f, 0.48f, 0.32f));
-        var beam = Body.Material(new Color(0.3f, 0.19f, 0.11f));
-        var stone = Body.Material(new Color(0.45f, 0.44f, 0.43f));
-        var straw = Body.Material(new Color(0.78f, 0.66f, 0.42f));
+        var beam = Surface(new Color(0.3f, 0.19f, 0.11f), "room_wood", 1.5f);
+        var stone = Surface(new Color(0.45f, 0.44f, 0.43f), "room_stone", 1.2f);
+        var straw = Surface(new Color(0.78f, 0.66f, 0.42f), "room_mat", 1.2f);
 
         // Room 9 x 7 m, 3.2 m high: floor, walls, ceiling and beams.
         Box(new Vector3(9f, 0.1f, 7f), new Vector3(0f, -0.05f, 0f), floor);
@@ -63,6 +65,13 @@ public partial class HouseInterior : Node3D
         foreach (float x in new[] { -4.4f, 4.4f })
             foreach (float z in new[] { -3.4f, 3.4f })
                 Box(new Vector3(0.24f, 3.2f, 0.24f), new Vector3(x, 1.6f, z), beam);
+        // The paintings, a few millimetres inside the walls and over the floor. The back wall's
+        // picture is used for the front wall too, the side wall's for both sides.
+        Painting("room_wall_back", new Vector2(9f, 3.2f), new Vector3(0f, 1.6f, -3.494f), 0f);
+        Painting("room_wall_back", new Vector2(9f, 3.2f), new Vector3(0f, 1.6f, 3.494f), Mathf.Pi);
+        Painting("room_wall_side", new Vector2(7f, 3.2f), new Vector3(-4.494f, 1.6f, 0f), Mathf.Pi * 0.5f);
+        Painting("room_wall_side", new Vector2(7f, 3.2f), new Vector3(4.494f, 1.6f, 0f), -Mathf.Pi * 0.5f);
+        Painting("room_floor", new Vector2(9f, 7f), new Vector3(0f, 0.004f, 0f), 0f, floor: true);
 
         // Sleeping platform with straw mat and pillows.
         Box(new Vector3(2.2f, 0.45f, 4.2f), new Vector3(-3.2f, 0.225f, -0.6f), beam);
@@ -73,6 +82,14 @@ public partial class HouseInterior : Node3D
         // Window on the back wall, door on the right.
         windowMat = new StandardMaterial3D { AlbedoColor = Colors.Black, EmissionEnabled = true, Emission = new Color(0.5f, 0.55f, 0.8f), EmissionEnergyMultiplier = 1f };
         Box(new Vector3(1.4f, 1f, 0.05f), new Vector3(-1.0f, 1.75f, -3.48f), windowMat);
+        // The view out (painted in greys): it glows in the window's colour of the moment.
+        if (ArtLibrary.RoomPainting("room_window", 512) is Texture2D view)
+        {
+            windowMat.EmissionTexture = view;
+            windowMat.EmissionOperator = BaseMaterial3D.EmissionOperatorEnum.Multiply;   // tinted, not added
+            windowMat.TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmaps;
+            AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(1.4f, 1f) }, Position = new Vector3(-1.0f, 1.75f, -3.45f), MaterialOverride = windowMat });
+        }
         Box(new Vector3(0.06f, 1f, 0.08f), new Vector3(-1.0f, 1.75f, -3.45f), beam);
         Box(new Vector3(1.4f, 0.06f, 0.08f), new Vector3(-1.0f, 1.75f, -3.45f), beam);
         Box(new Vector3(0.08f, 2.1f, 1.1f), new Vector3(4.47f, 1.05f, 1.6f), Body.Material(new Color(0.25f, 0.15f, 0.09f)));
@@ -83,6 +100,15 @@ public partial class HouseInterior : Node3D
         var incense = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.5f, 0.2f), EmissionEnabled = true, Emission = new Color(1f, 0.4f, 0.1f), EmissionEnergyMultiplier = 2f };
         for (int i = -1; i <= 1; i++)
             Box(new Vector3(0.015f, 0.25f, 0.015f), new Vector3(1.3f + i * 0.04f, 2.06f, -3.25f), incense);
+
+        // Things hung on the walls, where there are pictures of them: the altar's backdrop, corn
+        // drying in the smoke over the hearth, tools in the corner by the platform, herbs over it
+        // and the spare basket past it.
+        Piece("room_altar", 1.0f, new Vector3(0.9f, 2.4f, -3.48f), 0f);
+        Piece("room_corn", 1.0f, new Vector3(2.9f, 2.3f, -3.48f), 0f);
+        Piece("room_tools", 1.3f, new Vector3(-3.5f, 1.65f, -3.48f), 0f);
+        Piece("room_herbs", 0.6f, new Vector3(-4.48f, 2.3f, -1.0f), Mathf.Pi * 0.5f);
+        Piece("room_basket", 0.75f, new Vector3(-4.48f, 1.4f, 2.4f), Mathf.Pi * 0.5f);
 
         // Hearth in the back right corner: stones, a pot, a fire that flickers.
         AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.65f, BottomRadius = 0.7f, Height = 0.3f }, MaterialOverride = stone, Position = new Vector3(2.9f, 0.15f, -2.5f) });
@@ -133,7 +159,7 @@ public partial class HouseInterior : Node3D
         // The floor mat and the low round tray for meals.
         Box(new Vector3(2.8f, 0.02f, 2.4f), TrayCentre + new Vector3(0f, 0.01f, 0f), straw);
         AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.4f, BottomRadius = 0.45f, Height = 0.17f }, MaterialOverride = beam, Position = TrayCentre + new Vector3(0f, 0.095f, 0f) });
-        AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.6f, BottomRadius = 0.6f, Height = 0.05f }, MaterialOverride = Body.Material(new Color(0.55f, 0.32f, 0.16f)), Position = TrayCentre + new Vector3(0f, 0.2f, 0f) });
+        AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.6f, BottomRadius = 0.6f, Height = 0.05f }, MaterialOverride = Surface(new Color(0.55f, 0.32f, 0.16f), "room_wood", 1.5f), Position = TrayCentre + new Vector3(0f, 0.2f, 0f) });
         supperDishes = new Node3D { Position = TrayCentre + new Vector3(0f, 0.225f, 0f) };
         AddChild(supperDishes);
         var bowl = Body.Material(new Color(0.93f, 0.92f, 0.88f));
@@ -358,7 +384,7 @@ public partial class HouseInterior : Node3D
         var blanket = new MeshInstance3D
         {
             Mesh = new BoxMesh { Size = new Vector3(Mathf.Min(1.2f, a.Body.Current.Height * 0.72f), 0.12f, 0.72f) },
-            MaterialOverride = Body.Material(new Color(0.85f, 0.55f, 0.42f)),
+            MaterialOverride = Surface(new Color(0.85f, 0.55f, 0.42f), "room_blanket", 1f),
             Position = new Vector3(-2.25f - a.Body.Current.Height * 0.36f, PlatformTop + 0.2f, z)
         };
         AddChild(blanket);
@@ -390,6 +416,58 @@ public partial class HouseInterior : Node3D
         Vector3 d = look - p;
         return new Transform3D(Basis.FromEuler(new Vector3(0f, Mathf.Atan2(-d.X, -d.Z), 0f)), p);
     }
+
+    // ---------- Pictures from Art/ ----------
+
+    static readonly Dictionary<string, StandardMaterial3D> Surfaces = new();
+
+    // The texture Art/<art>.png repeated every `metres` (mirrored, so it always meets itself), or
+    // the plain colour without it. Laid on by triplanar mapping: it needs no UVs, so it fits any
+    // box or cylinder the same way.
+    static StandardMaterial3D Surface(Color plain, string art, float metres)
+    {
+        string key = $"{art}:{metres}";
+        if (Surfaces.TryGetValue(key, out var m))
+            return m;
+        var tex = ArtLibrary.RoomTexture(art, 256);
+        if (tex == null)
+            return Body.Material(plain);
+        m = Lit(tex);
+        m.Uv1Triplanar = true;
+        m.Uv1Scale = Vector3.One / metres;
+        return Surfaces[key] = m;
+    }
+
+    // A painting over a whole wall (a quad facing into the room, turned `turn` about the upright)
+    // or over the floor (`floor`: lying flat, its top edge to the back wall). Nothing without the picture.
+    void Painting(string art, Vector2 size, Vector3 position, float turn, bool floor = false)
+    {
+        var tex = ArtLibrary.RoomPainting(art, 1024);
+        if (tex == null)
+            return;
+        Mesh mesh = floor ? new PlaneMesh { Size = size } : new QuadMesh { Size = size };
+        AddChild(new MeshInstance3D { Mesh = mesh, Position = position, Rotation = new Vector3(0f, turn, 0f), MaterialOverride = Lit(tex) });
+    }
+
+    // A cut-out picture `height` m tall hung flat on a wall at `position`, facing into the room.
+    void Piece(string art, float height, Vector3 position, float turn)
+    {
+        var tex = ArtLibrary.RoomPiece(art, 256);
+        if (tex == null)
+            return;
+        var m = Lit(tex);
+        m.Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor;
+        m.AlphaScissorThreshold = 0.5f;
+        var size = new Vector2(height * tex.GetWidth() / tex.GetHeight(), height);
+        AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = size }, Position = position, Rotation = new Vector3(0f, turn, 0f), MaterialOverride = m });
+    }
+
+    // Like Body.Material (flat bands of light, no shine), with a picture on it.
+    static StandardMaterial3D Lit(Texture2D tex) => new()
+    {
+        AlbedoTexture = tex, Roughness = 1f, TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmaps,
+        DiffuseMode = BaseMaterial3D.DiffuseModeEnum.Toon, SpecularMode = BaseMaterial3D.SpecularModeEnum.Disabled
+    };
 
     void Box(Vector3 size, Vector3 position, Material material) =>
         AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size }, Position = position, MaterialOverride = material });

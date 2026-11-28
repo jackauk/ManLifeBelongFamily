@@ -23,6 +23,8 @@ public class GameConfig
     public Person Wife { get; set; } = new();
     public List<ChildPlan> Children { get; set; } = new();
     public Dictionary<string, List<string>> Wishes { get; set; } = new();
+    public DeepForestDef DeepForest { get; set; } = new();
+    public RegrowthDef Regrowth { get; set; } = new();
 
     public List<ItemDef> Items { get; private set; } = new();
 
@@ -105,6 +107,28 @@ public class Needs
     public float ColdJoy { get; set; } = 10f;
 }
 
+// The deep forest off the old path halfway up the mountain (Climb2D.ForkS): dark, misty, where
+// people have gone missing - and where the rare goods grow (ItemDef.Deep).
+public class DeepForestDef
+{
+    public float OutBeforeSunset { get; set; } = 1f;      // under the old trees night comes early: still inside this long before sunset, he is lost
+    public float MaxHours { get; set; } = 3f;             // or after this many hours inside, the mist has turned him round
+    public float ToldWaitHours { get; set; } = 0.5f;      // told in the morning, his wife waits this long after sunset, then goes home
+    public float ToldLostJoy { get; set; } = 10f;         // lost in there, but she knew where he had gone
+    public float UntoldLostJoy { get; set; } = 35f;       // lost in there, and nobody knew where he was
+    public float UntoldLateFactor { get; set; } = 1.5f;   // late from there without telling her: she worries this much more
+}
+
+// The slopes get picked over: every good he takes makes its stretch of path (BinMetres long)
+// poorer for a few days. Each pick there skips SkipPerPick of tomorrow's growth (up to 90 %),
+// and RecoverPerDay picks' worth grows back each night.
+public class RegrowthDef
+{
+    public float BinMetres { get; set; } = 15f;
+    public float SkipPerPick { get; set; } = 0.2f;
+    public float RecoverPerDay { get; set; } = 1.5f;
+}
+
 public class Person
 {
     public string Name { get; set; } = "Lan";
@@ -136,7 +160,10 @@ public class ItemDef
     public float MaxAlt { get; set; }
     public int Count { get; set; }                        // how many grow back each morning
     public List<string> Seasons { get; set; } = new();    // when it grows; empty = all year
+    public float Dig { get; set; }                        // grows deep in the earth: seconds of digging (hold E) to get it out; 0 = just pick it up
+    public bool Deep { get; set; }                        // grows only in the deep forest (its heights are ignored)
 
+    public bool Buried => Dig > 0f;
     public bool GrowsIn(string season) => Seasons == null || Seasons.Count == 0 || Seasons.Contains(season);
 
     public Color Tint => Godot.Color.FromHtml(Color);
@@ -150,6 +177,11 @@ public class ItemDef
 //   --weather=clear|cloudy|rain|snow   that weather all day
 //   --at=hole        start just before a hole in the path
 //   --at=forest      start deep in the first stretch of woods (or --at=<metres> along the path)
+//   --at=dig         start beside the first good that grows in the earth
+//   --at=fork        start just below the old path into the deep forest
+//   --at=deep        start just inside the deep forest
+//   --told           as if he had told his wife this morning that he would go into the deep forest
+//   --dig            E is held down: he digs up whatever buried good he stands by
 //   --walk           he walks right by himself (to watch him meet a hole)
 //   --around         with --walk: he takes the side trail around the holes he meets
 //   --zoom=Z         climb camera zoom 1-4 (1 = the whole 26 m wide view; default from viewMetres)

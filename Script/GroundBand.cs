@@ -29,38 +29,69 @@ public partial class GroundBand : Node2D
                 DrawColoredPolygon(new[] { tl, tr, br, bl }, new Color(0.16f, 0.11f, 0.08f));
                 DrawColoredPolygon(new[] { tl, tr, tr + new Vector2(0, 3), tl + new Vector2(0, 3) }, new Color(0.1f, 0.07f, 0.05f));
             }
-        for (float s = World.MinS - 12f; s < World.MaxS + 12f; s += step)
-        {
-            float h0 = Height(s + 0.01f), h1 = Height(s + step - 0.01f);
-            Vector2 a = World.ToWorld(s, h0), b = World.ToWorld(s + step, h1);
-            Color top = Grass(h0), body = Soil(h0);
-            if (Kind == Layer.Bank) { top = top.Darkened(0.22f); body = top.Darkened(0.28f); }   // grassy hillside behind
-            if (Kind == Layer.Ledge) { top = top.Darkened(0.1f); body = top.Darkened(0.2f); }    // grassy ledge in front
-            var quad = new[] { a, b, new Vector2(b.X, bottom), new Vector2(a.X, bottom) };
-            if (Kind == Layer.Ledge)
+        foreach (var (from, to) in World.Spans(12f))
+            for (float s = from; s < to; s += step)
             {
-                DrawThicket(a, b, bottom, top);
-                continue;
+                float h0 = Height(s + 0.01f), h1 = Height(s + step - 0.01f);
+                Vector2 a = World.ToWorld(s, h0), b = World.ToWorld(s + step, h1);
+                Color top = Grass(h0), body = Soil(h0);
+                if (Kind == Layer.Bank) { top = top.Darkened(0.22f); body = top.Darkened(0.28f); }   // grassy hillside behind
+                if (Kind == Layer.Ledge) { top = top.Darkened(0.1f); body = top.Darkened(0.2f); }    // grassy ledge in front
+                if (World.InDeepForest(s)) { top = top.Lerp(new Color(0.2f, 0.27f, 0.18f), 0.6f); body = body.Darkened(0.35f); }   // moss and old leaves
+                var quad = new[] { a, b, new Vector2(b.X, bottom), new Vector2(a.X, bottom) };
+                if (Kind == Layer.Ledge)
+                {
+                    DrawThicket(a, b, bottom, top);
+                    continue;
+                }
+                if (tile != null)
+                {
+                    // Painted ground from Art/ground_tile.png, tinted darker for the bank and ledge.
+                    Vector2 ts = tile.GetSize();
+                    var uv = new[] { a / ts, b / ts, new Vector2(b.X, bottom) / ts, new Vector2(a.X, bottom) / ts };
+                    DrawColoredPolygon(quad, body.Lerp(Colors.White, 0.55f), uv, tile);
+                }
+                else
+                    DrawColoredPolygon(quad, body);
+                // The top edge: a grass band 3 px thick with a darker line under it.
+                DrawColoredPolygon(new[] { a, b, b + new Vector2(0, 3), a + new Vector2(0, 3) }, top);
+                DrawColoredPolygon(new[] { a + new Vector2(0, 3), b + new Vector2(0, 3), b + new Vector2(0, 4), a + new Vector2(0, 4) }, top.Darkened(0.35f));
+                // Speckle of stones in the soil.
+                if (step >= 1f && ((int)s * 7919) % 5 == 0)
+                    DrawRect(new Rect2(a.X + 5, a.Y + 9 + ((int)s % 3) * 4, 2, 1), body.Lightened(0.2f));
             }
-            if (tile != null)
-            {
-                // Painted ground from Art/ground_tile.png, tinted darker for the bank and ledge.
-                Vector2 ts = tile.GetSize();
-                var uv = new[] { a / ts, b / ts, new Vector2(b.X, bottom) / ts, new Vector2(a.X, bottom) / ts };
-                DrawColoredPolygon(quad, body.Lerp(Colors.White, 0.55f), uv, tile);
-            }
-            else
-                DrawColoredPolygon(quad, body);
-            // The top edge: a grass band 3 px thick with a darker line under it.
-            DrawColoredPolygon(new[] { a, b, b + new Vector2(0, 3), a + new Vector2(0, 3) }, top);
-            DrawColoredPolygon(new[] { a + new Vector2(0, 3), b + new Vector2(0, 3), b + new Vector2(0, 4), a + new Vector2(0, 4) }, top.Darkened(0.35f));
-            // Speckle of stones in the soil.
-            if (step >= 1f && ((int)s * 7919) % 5 == 0)
-                DrawRect(new Rect2(a.X + 5, a.Y + 9 + ((int)s % 3) * 4, 2, 1), body.Lightened(0.2f));
-        }
         DrawBlades();
         if (Kind == Layer.Bank)
+        {
             DrawDetours();
+            DrawOldPath();
+        }
+    }
+
+    // At the fork (Climb2D.ForkS), the old path to the deep forest: a narrow, overgrown trail of
+    // dark earth leaving the path, climbing onto the bank and vanishing into a dark gap in the trees.
+    void DrawOldPath()
+    {
+        float from = Climb2D.ForkS - 1.8f, to = Climb2D.ForkS + 1.4f;
+        var earth = new Color(0.33f, 0.25f, 0.17f);
+        for (float s = from; s < to; s += 0.25f)
+        {
+            float k0 = (s - from) / (to - from), k1 = (s + 0.25f - from) / (to - from);
+            float t0 = World.SurfaceHeight(s) + (World.BankHeight(s) + 0.15f - World.SurfaceHeight(s)) * Mathf.SmoothStep(0f, 1f, k0);
+            float t1 = World.SurfaceHeight(s + 0.25f) + (World.BankHeight(s + 0.25f) + 0.15f - World.SurfaceHeight(s + 0.25f)) * Mathf.SmoothStep(0f, 1f, k1);
+            Vector2 a = World.ToWorld(s, t0), b = World.ToWorld(s + 0.25f, t1);
+            Vector2 pa = World.ToWorld(s, World.SurfaceHeight(s)), pb = World.ToWorld(s + 0.25f, World.SurfaceHeight(s + 0.25f));
+            DrawColoredPolygon(new[] { a, b, pb, pa }, earth.Darkened(0.3f));
+            DrawColoredPolygon(new[] { a, b, b + new Vector2(0, 2), a + new Vector2(0, 2) }, earth);
+        }
+        // Where it goes in among the trees: a gap of darkness, darkest at its heart.
+        float s0 = Climb2D.ForkS + 1f, h0 = World.BankHeight(s0);
+        for (int i = 0; i < 4; i++)
+        {
+            float w = 0.9f - i * 0.18f, top = 2.4f - i * 0.35f;
+            var gap = new[] { World.ToWorld(s0 - w, h0), World.ToWorld(s0 - w * 0.8f, h0 + top), World.ToWorld(s0 + w * 0.8f, h0 + top), World.ToWorld(s0 + w, h0) };
+            DrawColoredPolygon(gap, new Color(0.05f, 0.08f, 0.06f, 0.35f + i * 0.2f));
+        }
     }
 
     // The ledge in front is not bare ground but a thicket: a leafy pixel tile tinted with the
@@ -157,28 +188,29 @@ public partial class GroundBand : Node2D
         Color[] flowers = { new(0.98f, 0.9f, 0.4f), new(0.95f, 0.95f, 0.95f), new(0.95f, 0.6f, 0.75f), new(0.7f, 0.6f, 0.95f) };
         tall = Mathf.RoundToInt(tall * ArtLibrary.Px);
         float every = 2f / Climb2D.Ppm;                  // a blade every 2 px or so
-        for (float s = World.MinS - 12f; s < World.MaxS + 12f; s += every)
-        {
-            if (Kind == Layer.Path && World.NearHole(s, 0.15f))
-                continue;
-            uint k = unchecked((uint)(Mathf.RoundToInt(s / every) + 100000) * 2654435761u);
-            k ^= k >> 13;
-            float r1 = (k & 255) / 255f, r2 = ((k >> 8) & 255) / 255f;
-            float h = Height(s);
-            float grassy = 1f - Mathf.SmoothStep(42f, 50f, h);
-            if (r1 > density * grassy)
-                continue;
-            int len = 1 + (int)(r2 * r2 * tall + r2 * 2f);
-            Vector2 p = World.ToWorld(s, h);
-            Color c = Grass(h).Darkened(darken);
-            c = ((k >> 16) & 3) switch { 0 => c.Lightened(0.18f), 1 => c.Darkened(0.2f), _ => c };
-            DrawRect(new Rect2(p.X, p.Y - len, 1, len + 1), c);
-            // Longer blades bend over at the tip.
-            if (len > 4)
-                DrawRect(new Rect2(p.X + (((k >> 18) & 1) == 0 ? -1 : 1), p.Y - len, 1, 1), c.Lightened(0.1f));
-            if (Kind == Layer.Ledge && Season != "autumn" && len > 3 && ((k >> 20) & 15) == 0)
-                DrawRect(new Rect2(p.X, p.Y - len - 1, 2, 2), flowers[(k >> 24) & 3]);
-        }
+        foreach (var (from, to) in World.Spans(12f))
+            for (float s = from; s < to; s += every)
+            {
+                if (Kind == Layer.Path && World.NearHole(s, 0.15f))
+                    continue;
+                uint k = unchecked((uint)(Mathf.RoundToInt(s / every) + 100000) * 2654435761u);
+                k ^= k >> 13;
+                float r1 = (k & 255) / 255f, r2 = ((k >> 8) & 255) / 255f;
+                float h = Height(s);
+                float grassy = 1f - Mathf.SmoothStep(42f, 50f, h);
+                if (r1 > density * grassy)
+                    continue;
+                int len = 1 + (int)(r2 * r2 * tall + r2 * 2f);
+                Vector2 p = World.ToWorld(s, h);
+                Color c = Grass(h).Darkened(darken);
+                c = ((k >> 16) & 3) switch { 0 => c.Lightened(0.18f), 1 => c.Darkened(0.2f), _ => c };
+                DrawRect(new Rect2(p.X, p.Y - len, 1, len + 1), c);
+                // Longer blades bend over at the tip.
+                if (len > 4)
+                    DrawRect(new Rect2(p.X + (((k >> 18) & 1) == 0 ? -1 : 1), p.Y - len, 1, 1), c.Lightened(0.1f));
+                if (Kind == Layer.Ledge && Season != "autumn" && len > 3 && ((k >> 20) & 15) == 0)
+                    DrawRect(new Rect2(p.X, p.Y - len - 1, 2, 2), flowers[(k >> 24) & 3]);
+            }
     }
 
     // The worn side trail around each hole, on the bank behind the path: bare earth with a lip.

@@ -10,6 +10,7 @@ using System.Linq;
 // a hole steps him onto the side trail on the bank behind it (OnDetour), slower, and he comes back
 // onto the path at its far end. Fall into one and he is stuck at the bottom (InHole) until the
 // game lets him climb out the way he came.
+// Digging a good out of the earth (Digging) holds him in place, bent to it, and tires him.
 // After dusk a lantern lights his way.
 public partial class Climber : Node2D
 {
@@ -30,6 +31,7 @@ public partial class Climber : Node2D
     public bool FacingRight { get; private set; } = true;
     public bool InHole { get; private set; }
     public bool OnDetour => detour != null;
+    public bool Digging { get; private set; }
     (float Start, float End)? detour;                    // the hole whose side trail he is on
     public bool AutoAround = GameArgs.Has("--around");  // testing: with --walk, takes the side trail
     public float AutoWalk = GameArgs.Has("--walk") ? 1f : 0f;   // testing: walks right by himself
@@ -49,7 +51,7 @@ public partial class Climber : Node2D
     Texture2D[] frames;
     float vy;
     bool onGround = true;
-    float walkPhase;
+    float walkPhase, digPhase;
     bool fellGoingRight;
     const float Gravity = 12f;
 
@@ -83,6 +85,15 @@ public partial class Climber : Node2D
         return all;
     }
 
+    // He kneels to dig at the good s metres along the path, facing it; StopDigging lets him go on.
+    public void DigAt(float s)
+    {
+        Digging = true;
+        FacingRight = s >= S;
+    }
+
+    public void StopDigging() => Digging = false;
+
     public void SetDarkness(float darkness) => lantern.Energy = Mathf.SmoothStep(0.25f, 0.7f, darkness) * 1.3f;
 
     public void Teleport(float s, bool facingRight = true)
@@ -115,8 +126,10 @@ public partial class Climber : Node2D
             around = Input.IsPhysicalKeyPressed(Key.W) || Input.IsPhysicalKeyPressed(Key.Up) || AutoAround;
         }
 
-        if (InHole)
+        if (InHole || Digging)
             input = 0f;
+        if (Digging)
+            jump = around = false;
         // Step onto the side trail around a hole (not from inside the hole or mid-jump).
         if (around && onGround && !InHole && detour == null && world.HoleAt(S) == null && world.DetourAt(S) is { } h)
         {
@@ -137,6 +150,7 @@ public partial class Climber : Node2D
 
         float effort = 0f;
         if (running) effort += 11f;
+        if (Digging) effort += 6f;
         if (Grade > 0.05f && input != 0f) effort += Grade * 9f * (1f + loadShare);
         if (effort > 0f) Stamina -= effort * dt;
         else Stamina += (input != 0f ? 7f : 14f) * dt;
@@ -144,7 +158,8 @@ public partial class Climber : Node2D
 
         // Along the path - unless a hole's wall is in the way - and up and down.
         float Ground(float s) => detour is { } d ? world.DetourHeight(s, d) : world.GroundHeight(s);
-        float next = Mathf.Clamp(S + input * speed * dt, world.MinS, world.MaxS);
+        var (lo, hi) = world.Bounds(S);                  // the mountain path, or the deep forest
+        float next = Mathf.Clamp(S + input * speed * dt, lo, hi);
         if (Ground(next) <= Height + 0.3f)
             S = next;
         // Off either end of the side trail: back on the path.
@@ -190,6 +205,7 @@ public partial class Climber : Node2D
 
         // Animation: walk frames by distance covered.
         walkPhase += Speed * dt * 1.6f;
+        digPhase = Digging ? digPhase + dt : 0f;
         int frame = !onGround ? 5 : Speed > 0.1f ? 1 + (int)walkPhase % 4 : 0;
         body.Texture = frames[frame];
         Position = world.ToWorld(S, Height);
@@ -210,7 +226,9 @@ public partial class Climber : Node2D
             return;
         Vector2 size = body.Texture.GetSize();
         body.FlipH = !FacingRight;
-        body.Position = new Vector2(-Mathf.Floor(size.X / 2f), -size.Y + 1);
+        // Digging, he bends to the spade and up again.
+        float dip = Digging && (int)(digPhase * 5f) % 2 == 0 ? Mathf.Round(2 * ArtLibrary.Px) : 0f;
+        body.Position = new Vector2(-Mathf.Floor(size.X / 2f), -size.Y + 1 + dip);
         basket.Texture = ArtLibrary.Basket(Basket.Count > 0);
         // A drawn man (Art/) already carries an empty basket: only show ours, full, over it.
         bool artMan = ArtLibrary.HasArt("family_sprite_1") || ArtLibrary.HasArt("man");
@@ -218,7 +236,7 @@ public partial class Climber : Node2D
         basket.ZIndex = artMan ? 1 : -1;
         // On his back: behind him, at the shoulders.
         basket.FlipH = !FacingRight;
-        basket.Position = new Vector2(Mathf.Round((FacingRight ? -9 : 2) * ArtLibrary.Px), -size.Y + Mathf.Round(9 * ArtLibrary.Px));
+        basket.Position = new Vector2(Mathf.Round((FacingRight ? -9 : 2) * ArtLibrary.Px), -size.Y + Mathf.Round(9 * ArtLibrary.Px) + dip);
         lantern.Position = new Vector2(FacingRight ? 5 : -5, -12) * ArtLibrary.Px;
     }
 }

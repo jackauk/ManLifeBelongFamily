@@ -36,9 +36,11 @@
     { "name": "Mai", "role": "daughter", "expectingDay": 3, "pregnancyDays": 3, "minJoy": 30 },
     { "name": "Nam", "role": "son", "expectingDay": 10, "pregnancyDays": 3, "minJoy": 30 }
   ],
+  "deepForest": { "outBeforeSunset": 1.0, "maxHours": 3.0, "toldWaitHours": 0.5, "toldLostJoy": 10, "untoldLostJoy": 35, "untoldLateFactor": 1.5 },
+  "regrowth": { "binMetres": 15, "skipPerPick": 0.2, "recoverPerDay": 1.5 },
   "wishes": {
-    "wife": [ "firewood", "honey", "flower", "mushroom", "herb" ],
-    "daughter": [ "flower", "berry", "feather", "crystal", "honey" ],
-    "son": [ "feather", "crystal", "berry", "honey", "mushroom" ]
+    "wife": [ "firewood", "honey", "flower", "mushroom", "herb", "bambooshoot", "ginseng", "orchid", "lingzhi" ],
+    "daughter": [ "flower", "berry", "feather", "crystal", "honey", "orchid" ],
+    "son": [ "feather", "crystal", "berry", "honey", "mushroom", "bambooshoot" ]
   }
 }

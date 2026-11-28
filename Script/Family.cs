@@ -93,21 +93,49 @@ public partial class Family : Node
     }
 
     // The night after day `day`. hoursLate: past sunset when he got home; lost: never made it.
-    public List<string> ResolveNight(int day, float hoursLate, bool lost, bool wet = false)
+    // wentDeep: he went into the deep forest today; told: he told his wife this morning he would
+    // (she then waits only a little after sunset and goes home, so she worries far less);
+    // lostInForest: the deep forest is where he lost his way.
+    public List<string> ResolveNight(int day, float hoursLate, bool lost, bool wet = false, bool wentDeep = false, bool told = false, bool lostInForest = false)
     {
         var n = config.Needs;
+        var df = config.DeepForest;
         var lines = new List<string>();
         var season = config.SeasonOf(day);
+        string wife = Wife.PersonName;
 
-        if (lost)
+        if (lost && lostInForest && told)
+        {
+            Joy -= df.ToldLostJoy;
+            lines.Add($"You lost your way in the deep forest and only found the path at midnight. {wife} had gone home as you agreed, and kept the lamp burning for you.");
+        }
+        else if (lost && lostInForest)
+        {
+            Joy -= df.UntoldLostJoy;
+            lines.Add($"Nobody knew where you were. {wife} searched the foot of the mountain with a torch, in tears, until you stumbled out of the deep forest at midnight.");
+        }
+        else if (lost)
         {
             Joy -= n.LostJoy;
-            lines.Add($"You lost your way in the dark and only came down at midnight. {Wife.PersonName} was in tears.");
+            lines.Add($"You lost your way in the dark and only came down at midnight. {wife} was in tears.");
+        }
+        else if (hoursLate > 0.05f && told)
+        {
+            float waited = Mathf.Min(hoursLate, df.ToldWaitHours);
+            Joy -= n.LateJoyPerHour * waited;
+            lines.Add(hoursLate > df.ToldWaitHours
+                ? $"{wife} waited a little at the foot of the mountain, then went home as you agreed."
+                : $"{wife} waited at the foot of the mountain {Mathf.Max(hoursLate, 0.1f):0.0} hours after sundown.");
+        }
+        else if (hoursLate > 0.05f && wentDeep)
+        {
+            Joy -= n.LateJoyPerHour * hoursLate * df.UntoldLateFactor;
+            lines.Add($"{wife} waited at the foot of the mountain {Mathf.Max(hoursLate, 0.1f):0.0} hours after sundown, not knowing where you had gone.");
         }
         else if (hoursLate > 0.05f)
         {
             Joy -= n.LateJoyPerHour * hoursLate;
-            lines.Add($"{Wife.PersonName} waited at the foot of the mountain {Mathf.Max(hoursLate, 0.1f):0.0} hours after sundown.");
+            lines.Add($"{wife} waited at the foot of the mountain {Mathf.Max(hoursLate, 0.1f):0.0} hours after sundown.");
         }
         else
         {
